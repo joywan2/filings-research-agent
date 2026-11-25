@@ -1,4 +1,4 @@
-"""OpenAI implementation (via langchain-openai, so LangGraph/Langfuse callbacks trace it)."""
+"""OpenAI implementation via langchain-openai (switching provider = one more class like this)."""
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
