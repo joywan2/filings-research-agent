@@ -1,0 +1,26 @@
+# Render Blueprint for the backend (native Python runtime, no Docker).
+# The prebuilt index (backend/data/index.sqlite) must be committed before deploying.
+services:
+  - type: web
+    name: filings-research-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: APP_MODE
+        value: live
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ACCESS_CODE
+        sync: false
+      - key: RATE_LIMIT_PER_HOUR
+        value: "10"
+      - key: MAX_COST_USD
+        value: "0.30"
+      - key: CORS_ORIGINS
+        sync: false # e.g. ["https://your-frontend.vercel.app"]
