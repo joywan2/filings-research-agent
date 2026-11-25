@@ -9,8 +9,9 @@ Two problems make this harder than `soup.get_text()`:
 """
 
 import re
+import warnings
 
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag, XMLParsedAsHTMLWarning
 
 from app.retrieval.models import Section
 
@@ -64,7 +65,10 @@ def _table_to_lines(table: Tag) -> str:
 
 
 def html_to_text(html: str) -> str:
-    soup = BeautifulSoup(html, "lxml")
+    # Inline-XBRL filings start with an <?xml?> declaration but are HTML in practice.
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", XMLParsedAsHTMLWarning)
+        soup = BeautifulSoup(html, "lxml")
     for tag in soup(["script", "style", "head"]):
         tag.decompose()
     # Inline-XBRL filings hide a machine-readable header in display:none blocks.
@@ -85,23 +89,72 @@ def html_to_text(html: str) -> str:
     return "\n".join(line for line in lines if line)
 
 
-def split_sections(text: str) -> list[Section]:
-    """Split 10-K text into Item sections, skipping the table of contents."""
-    lines = text.splitlines()
-    headings: list[tuple[int, str, str]] = []  # (line index, code, title on that line)
+# Running page headers/footers and page furniture that carry no content.
+PAGE_FURNITURE = re.compile(
+    r"^(\d{1,3}|table of contents|item\s+\d{1,2}[abc]?(\s*,\s*\d{1,2}[abc]?)*)$", re.I
+)
+
+# Fallback for filers that use their own layout instead of "Item N." headings (Intel's
+# 10-K is organised by topic, with a cross-reference index at the end): a stand-alone
+# line equal to one of these titles starts the corresponding item.
+TITLE_HEADINGS: list[tuple[re.Pattern, str]] = [
+    (re.compile(p, re.I), code)
+    for p, code in [
+        (r"^(our )?business$", "1"),
+        (r"^risk factors$", "1A"),
+        (r"^cybersecurity$", "1C"),
+        (r"^properties$", "2"),
+        (r"^legal proceedings$", "3"),
+        (
+            r"^management.s discussion and analysis"
+            r"( of financial condition and results of operations)?$",
+            "7",
+        ),
+        (r"^quantitative and qualitative disclosures about market risk$", "7A"),
+        (r"^(consolidated )?financial statements( and supplementa(l|ry) (details|data))?$", "8"),
+        (r"^controls and procedures$", "9A"),
+    ]
+]
+
+
+def _find_headings(lines: list[str]) -> list[tuple[int, str, str]]:
+    headings = []  # (line index, item code, title on that line)
     for i, line in enumerate(lines):
         if len(line) > 200:
             continue
         m = ITEM_HEADING.match(line)
         if m and m.group(1).upper() in STANDARD_TITLES:
             headings.append((i, m.group(1).upper(), m.group(2).strip(" .")))
+    return headings
 
-    # Body of each heading = lines until the next heading. For each item code keep the
-    # longest body: that is the real section, not its table-of-contents entry.
+
+def _find_title_headings(lines: list[str]) -> list[tuple[int, str, str]]:
+    headings = []
+    for i, line in enumerate(lines):
+        if len(line) > 120:
+            continue
+        for pattern, code in TITLE_HEADINGS:
+            if pattern.match(line.strip()):
+                headings.append((i, code, ""))
+                break
+    return headings
+
+
+def _sections_from(lines: list[str], headings: list[tuple[int, str, str]]) -> list[Section]:
+    # 1. Merge runs of the same item: many filers repeat "Item 1A" as a running page
+    #    header, which would otherwise cut the section into page-sized pieces.
+    runs: list[tuple[int, str, str]] = []
+    for h in headings:
+        if runs and runs[-1][1] == h[1]:
+            continue
+        runs.append(h)
+
+    # 2. Body of each run = lines until the next run. For each item code keep the
+    #    longest body: that is the real section, not its table-of-contents entry.
     best: dict[str, tuple[int, str, list[str]]] = {}
-    for n, (start, code, title) in enumerate(headings):
-        end = headings[n + 1][0] if n + 1 < len(headings) else len(lines)
-        body = lines[start + 1 : end]
+    for n, (start, code, title) in enumerate(runs):
+        end = runs[n + 1][0] if n + 1 < len(runs) else len(lines)
+        body = [ln for ln in lines[start + 1 : end] if not PAGE_FURNITURE.match(ln.strip())]
         if code not in best or sum(map(len, body)) > sum(map(len, best[code][2])):
             best[code] = (start, title, body)
 
@@ -111,10 +164,25 @@ def split_sections(text: str) -> list[Section]:
         if not body_text:
             continue
         # Strip trailing page numbers / dot leaders that sometimes stick to titles.
-        clean_title = re.sub(r"[\s\.]*\d+$", "", title).strip() or STANDARD_TITLES[code]
-        if clean_title.isupper():  # "RISK FACTORS" -> "Risk Factors"
+        clean_title = re.sub(r"[\s\.]*\d+$", "", title).strip(" |") or STANDARD_TITLES[code]
+        if clean_title.isupper() or "|" in clean_title:  # "RISK FACTORS" -> "Risk Factors"
             clean_title = STANDARD_TITLES[code]
         sections.append(Section(code=code, title=clean_title, text=body_text))
+    return sections
+
+
+def _substantial(sections: list[Section]) -> int:
+    return sum(1 for s in sections if len(s.text) > 2000)
+
+
+def split_sections(text: str) -> list[Section]:
+    """Split 10-K text into Item sections, skipping the table of contents."""
+    lines = text.splitlines()
+    sections = _sections_from(lines, _find_headings(lines))
+    if _substantial(sections) < 3:
+        fallback = _sections_from(lines, _find_title_headings(lines))
+        if _substantial(fallback) > _substantial(sections):
+            return fallback
     return sections
 
 

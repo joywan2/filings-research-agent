@@ -43,3 +43,59 @@ def test_split_sections_ignores_non_item_lines():
     sections = split_sections(text)
     assert [s.code for s in sections] == ["7", "8"]
     assert "Item 99" in sections[0].text  # unknown item codes are body text
+
+
+def test_running_page_headers_do_not_split_sections():
+    # Like Microsoft's 10-K: "Item 1A" repeated at the top of every page.
+    text = "\n".join(
+        [
+            "Item 1. | Business | 3",
+            "Item 1A. | Risk Factors | 14",
+            "Item 1",
+            "ITEM 1. BUSINESS",
+            "We build software. " * 20,
+            "12",
+            "Item 1",
+            "More business text. " * 20,
+            "Item 1A",
+            "ITEM 1A. RISK FACTORS",
+            "Competition is intense. " * 20,
+            "Table of Contents",
+            "Item 1A",
+            "Cyber attacks could hurt us. " * 20,
+            "Item 1B, 1C",
+            "ITEM 1B. UNRESOLVED STAFF COMMENTS",
+            "None.",
+        ]
+    )
+    sections = {s.code: s for s in split_sections(text)}
+    assert "More business text" in sections["1"].text  # page 2 kept
+    risk = sections["1A"].text
+    assert "Competition" in risk and "Cyber attacks" in risk
+    assert "Table of Contents" not in risk and "\nItem 1A\n" not in risk
+    assert sections["1"].title == "Business"
+
+
+def test_title_fallback_for_non_standard_layout():
+    # Like Intel's 10-K: organised by topic, "Item" numbers only in a cross-reference index.
+    body = "Lorem ipsum revenue text. " * 100
+    text = "\n".join(
+        [
+            "Management's Discussion and Analysis",
+            "Risk Factors | 37",
+            "Our Business",
+            body,
+            "Management's Discussion and Analysis",
+            body,
+            "Risk Factors",
+            "Supply chain risk. " * 150,
+            "Financial Statements and Supplemental Details",
+            body,
+            "Form 10-K Cross-Reference Index",
+            "Item 1A. | Risk Factors | Pages 37 - 51",
+        ]
+    )
+    sections = {s.code: s for s in split_sections(text)}
+    assert {"1", "1A", "7", "8"} <= set(sections)
+    assert "Supply chain risk" in sections["1A"].text
+    assert sections["7"].title.startswith("Management")

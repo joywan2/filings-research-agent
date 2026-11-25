@@ -65,6 +65,7 @@ async def main() -> None:
         settings.embedding_model, settings.openai_api_key, settings.embedding_dimensions
     )
     await index_chunks(chunks, store, embedder)
+    store.conn.execute("VACUUM")  # drop free pages left by the reset: smaller file to commit
     size_mb = settings.index_path.stat().st_size / 1e6
     log.info("index: %d chunks, %.1f MB at %s", store.count(), size_mb, settings.index_path)
     for ticker, year, n in store.stats():

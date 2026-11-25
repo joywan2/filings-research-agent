@@ -13,8 +13,9 @@ from app.retrieval.store import SQLiteStore
 log = logging.getLogger(__name__)
 
 EMBED_BATCH = 64
-# Exhibit lists and the 10-K summary are boilerplate that only adds noise to search.
-SKIP_SECTIONS = {"15", "16"}
+# The optional 10-K summary only repeats other items. Item 15 is kept: it is mostly an
+# exhibit list, but some filers (NVIDIA) put their financial statements there.
+SKIP_SECTIONS = {"16"}
 
 
 def load_chunks(raw_dir: Path, max_chars: int = 1800) -> list[Chunk]:
