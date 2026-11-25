@@ -1,12 +1,12 @@
 """Graph wiring.
 
-    START -> plan -> (Send x N) research -> merge_evidence -> write -> verify --+--> finish -> END
-                      [subgraph]                                      ^       |
-                                                                      +revise-+  (max 2 loops)
+START -> plan -> (Send x N) research -> merge_evidence -> write -> verify --+--> finish -> END
+                  [subgraph]                                      ^       |
+                                                                  +revise-+  (max 2 loops)
 
-    research subgraph, one per sub-question, all in parallel:
-        START -> retrieve -> extract --(thin evidence and round <= 3)--> retrieve
-                                    \\--(enough, or out of rounds)----> END
+research subgraph, one per sub-question, all in parallel:
+    START -> retrieve -> extract --(thin evidence and round <= 3)--> retrieve
+                                \\--(enough, or out of rounds)----> END
 """
 
 from functools import partial

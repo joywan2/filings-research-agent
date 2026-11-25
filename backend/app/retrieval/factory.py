@@ -20,7 +20,10 @@ async def build_offline_search() -> FilingsSearch:
 def build_live_search(settings: Settings) -> FilingsSearch:
     if not settings.index_path.exists():
         raise RuntimeError(
-            f"No index at {settings.index_path}. Build it with: uv run python -m scripts.build_index"
+            f"No index at {settings.index_path}. "
+            "Build it with: uv run python -m scripts.build_index"
         )
-    embedder = OpenAIEmbedder(settings.embedding_model, settings.openai_api_key)
+    embedder = OpenAIEmbedder(
+        settings.embedding_model, settings.openai_api_key, settings.embedding_dimensions
+    )
     return FilingsSearch(SQLiteStore(settings.index_path), embedder)

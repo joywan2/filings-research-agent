@@ -9,9 +9,9 @@ are checked in code:
    the claim's own rounding precision ("$1.3 billion" tolerates +/-0.05e9, "$1.25 billion"
    only +/-0.005e9). Passage numbers without an explicit scale (tables "in millions")
    are tried at x1, x1e3, x1e6 and x1e9.
-3. A percentage that is not stated literally may still be *derived* from two cited
-   amounts: growth (a/b - 1) or share (a/b). This lets the writer compute "grew 20%"
-   from two revenue figures without failing verification.
+3. A percentage that is not stated literally may still be *derived* from two amounts
+   in the cited quotes: growth (a/b - 1) or share (a/b). This lets the writer compute
+   "grew 20%" from two revenue figures without failing verification.
 """
 
 import re
@@ -21,11 +21,20 @@ from typing import Literal
 Kind = Literal["amount", "percent", "count"]
 
 SCALES = {
-    "thousand": 1e3, "thousands": 1e3, "k": 1e3,
-    "million": 1e6, "millions": 1e6, "mn": 1e6, "m": 1e6,
-    "billion": 1e9, "billions": 1e9, "bn": 1e9, "b": 1e9,
-    "trillion": 1e12, "trillions": 1e12,
-}  # fmt: skip
+    "thousand": 1e3,
+    "thousands": 1e3,
+    "k": 1e3,
+    "million": 1e6,
+    "millions": 1e6,
+    "mn": 1e6,
+    "m": 1e6,
+    "billion": 1e9,
+    "billions": 1e9,
+    "bn": 1e9,
+    "b": 1e9,
+    "trillion": 1e12,
+    "trillions": 1e12,
+}
 
 NUMBER = re.compile(
     r"(?P<cur>\$|USD\s?)?"
@@ -77,9 +86,7 @@ def extract_quantities(text: str, *, skip_years: bool = True) -> list[Quantity]:
             if "." not in num and value < 10:
                 continue
         kind: Kind = "amount" if (is_money or scale != 1.0) else "count"
-        out.append(
-            Quantity(value * scale, kind, unit_step * scale / 2, m.group(0), scale != 1.0)
-        )
+        out.append(Quantity(value * scale, kind, unit_step * scale / 2, m.group(0), scale != 1.0))
     return out
 
 
@@ -115,8 +122,7 @@ def number_supported(
                     return True
         return False
     return any(
-        e.kind != "percent" and any(_close(claim_q, v) for v in _candidates(e))
-        for e in evidence_qs
+        e.kind != "percent" and any(_close(claim_q, v) for v in _candidates(e)) for e in evidence_qs
     )
 
 

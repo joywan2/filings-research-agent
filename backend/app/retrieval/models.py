@@ -37,7 +37,10 @@ class Chunk(BaseModel):
     def header(self) -> str:
         """Context line prepended before embedding, so a chunk that only says
         "revenue increased 12%" still carries who / when / where."""
-        return f"{self.company} ({self.ticker}) 10-K FY{self.fiscal_year}, Item {self.section} {self.section_title}"
+        return (
+            f"{self.company} ({self.ticker}) 10-K FY{self.fiscal_year}, "
+            f"Item {self.section} {self.section_title}"
+        )
 
 
 class SearchResult(BaseModel):

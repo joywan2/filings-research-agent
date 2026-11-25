@@ -54,9 +54,7 @@ def _table_to_lines(table: Tag) -> str:
         merged: list[str] = []
         for cell in cells:
             # EDGAR puts "$" before and "%" / ")" after a number in their own cells.
-            if merged and merged[-1] in ("$", "("):
-                merged[-1] = merged[-1] + cell
-            elif merged and cell in ("%", ")", "%)"):
+            if merged and merged[-1] in ("$", "(") or merged and cell in ("%", ")", "%)"):
                 merged[-1] = merged[-1] + cell
             else:
                 merged.append(cell)

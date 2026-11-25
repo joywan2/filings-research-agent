@@ -15,10 +15,10 @@ class Embedder(Protocol):
 
 
 class OpenAIEmbedder:
-    def __init__(self, model: str, api_key: str | None):
+    def __init__(self, model: str, api_key: str | None, dimensions: int | None = None):
         from langchain_openai import OpenAIEmbeddings
 
-        self._client = OpenAIEmbeddings(model=model, api_key=api_key)
+        self._client = OpenAIEmbeddings(model=model, api_key=api_key, dimensions=dimensions)
 
     async def embed_documents(self, texts: list[str]) -> list[list[float]]:
         return await self._client.aembed_documents(texts)

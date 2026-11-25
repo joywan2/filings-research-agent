@@ -1,0 +1,10 @@
+{"id": "r1", "query": "NVIDIA data center revenue", "company": "NVDA", "year": "latest", "section": null, "expect_section": "7"}
+{"id": "r2", "query": "export controls China risk", "company": "NVDA", "year": "latest", "section": null, "expect_section": "1A"}
+{"id": "r3", "query": "AMD Data Center segment net revenue", "company": "AMD", "year": "latest", "section": null, "expect_section": "7"}
+{"id": "r4", "query": "dependence on TSMC third-party foundry manufacturing", "company": "AMD", "year": "latest", "section": null, "expect_section": "1A"}
+{"id": "r5", "query": "Intel foundry services segment operating loss", "company": "INTC", "year": "latest", "section": null, "expect_section": "7"}
+{"id": "r6", "query": "number of full-time employees human capital", "company": "MSFT", "year": "latest", "section": null, "expect_section": "1"}
+{"id": "r7", "query": "Intelligent Cloud revenue Azure growth", "company": "MSFT", "year": "latest", "section": null, "expect_section": "7"}
+{"id": "r8", "query": "iPhone net sales by product category", "company": "AAPL", "year": "latest", "section": null, "expect_section": "7"}
+{"id": "r9", "query": "cybersecurity risk management and governance", "company": "AAPL", "year": "latest", "section": null, "expect_section": "1C"}
+{"id": "r10", "query": "legal proceedings antitrust Epic Games", "company": "AAPL", "year": "latest", "section": null, "expect_section": "3"}

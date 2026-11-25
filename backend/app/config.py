@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     # Optional per-node override, e.g. NODE_MODELS='{"verify": "gpt-4.1"}'
     node_models: dict[str, str] = Field(default_factory=dict)
     embedding_model: str = "text-embedding-3-small"
+    # text-embedding-3 models can return shortened vectors. 512 dims keeps the index for
+    # 10 filings small enough to commit (~2 KB per chunk instead of ~6 KB at 1536).
+    embedding_dimensions: int = 512
     # USD per 1M tokens as "input:output". Check the provider's current price list.
     model_prices: dict[str, str] = Field(
         default_factory=lambda: {

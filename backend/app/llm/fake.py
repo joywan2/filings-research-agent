@@ -56,7 +56,29 @@ class ScriptedLLM:
 
 
 WORD = re.compile(r"[a-z0-9]+")
-STOP = set("the a an of in on for and or to was were is what how did does its their".split())
+STOP = set(
+    [
+        "the",
+        "a",
+        "an",
+        "of",
+        "in",
+        "on",
+        "for",
+        "and",
+        "or",
+        "to",
+        "was",
+        "were",
+        "is",
+        "what",
+        "how",
+        "did",
+        "does",
+        "its",
+        "their",
+    ]
+)
 
 
 def _words(text: str) -> set[str]:
@@ -96,14 +118,19 @@ class OfflineLLM:
                 tickers.append(t)
         year = re.search(r"\b(20\d\d)\b", question)
         q = question.lower()
-        section = "1A" if "risk" in q else "7" if re.search(r"revenue|margin|income|grow", q) else None
+        section = (
+            "1A" if "risk" in q else "7" if re.search(r"revenue|margin|income|grow", q) else None
+        )
         subs = [
             PlannedSubQuestion(
-                question=f"{question} ({t})", company=t, section=section, search_query=question,
+                question=f"{question} ({t})",
+                company=t,
+                section=section,
+                search_query=question,
                 fiscal_year=int(year.group(1)) if year else None,
             )
             for t in tickers or [None]
-        ]  # fmt: skip
+        ]
         return PlanOutput(sub_questions=subs)
 
     def _extract(self, user: str) -> ExtractOutput:

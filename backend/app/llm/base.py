@@ -32,7 +32,9 @@ class Usage:
 
 
 class LLM(Protocol):
-    async def structured(self, node: str, schema: type[T], system: str, user: str) -> tuple[T, Usage]:
+    async def structured(
+        self, node: str, schema: type[T], system: str, user: str
+    ) -> tuple[T, Usage]:
         """Return an instance of `schema` (validated by Pydantic)."""
         ...
 

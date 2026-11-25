@@ -41,7 +41,9 @@ class OpenAILLM:
         )
         result = await runnable.ainvoke([SystemMessage(system), HumanMessage(user)])
         if result.get("parsing_error") or result.get("parsed") is None:
-            raise LLMError(f"{node}: could not parse structured output: {result.get('parsing_error')}")
+            raise LLMError(
+                f"{node}: could not parse structured output: {result.get('parsing_error')}"
+            )
         return result["parsed"], self._usage(model, result.get("raw"))
 
     async def text(self, node: str, system: str, user: str):

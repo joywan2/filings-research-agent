@@ -35,9 +35,13 @@ NOT_FOUND_REPORT = (
 
 class Retriever(Protocol):
     async def search_filings(
-        self, query: str, company: str | None = None, year: int | None = None,
-        section: str | None = None, k: int = 6,
-    ) -> list[SearchResult]: ...  # fmt: skip
+        self,
+        query: str,
+        company: str | None = None,
+        year: int | None = None,
+        section: str | None = None,
+        k: int = 6,
+    ) -> list[SearchResult]: ...
 
     def corpus(self) -> list[tuple[str, int]]: ...
 
@@ -51,10 +55,21 @@ class Deps:
 
 def _cost(node: str, usage: Usage) -> dict[str, NodeCost]:
     """Turn one LLM call's usage into a `costs` state update, and tell the UI."""
-    emit("cost_update", node=node, usd=usage.usd,
-         input_tokens=usage.input_tokens, output_tokens=usage.output_tokens)  # fmt: skip
-    return {node: NodeCost(calls=1, input_tokens=usage.input_tokens,
-                           output_tokens=usage.output_tokens, usd=usage.usd)}  # fmt: skip
+    emit(
+        "cost_update",
+        node=node,
+        usd=usage.usd,
+        input_tokens=usage.input_tokens,
+        output_tokens=usage.output_tokens,
+    )
+    return {
+        node: NodeCost(
+            calls=1,
+            input_tokens=usage.input_tokens,
+            output_tokens=usage.output_tokens,
+            usd=usage.usd,
+        )
+    }
 
 
 def _norm(text: str) -> str:
@@ -76,9 +91,12 @@ async def plan(state: ResearchState, deps: Deps) -> dict:
     system = P.PLAN_SYSTEM.format(
         companies=", ".join(f"{t}: {company_name(t)}" for t in tickers) or "(none)",
         years=", ".join(map(str, years)) or "(none)",
-        min_n=1, max_n=s.max_sub_questions,
-    )  # fmt: skip
-    out, usage = await deps.llm.structured("plan", P.PlanOutput, system, f"Question: {state['question']}")
+        min_n=1,
+        max_n=s.max_sub_questions,
+    )
+    out, usage = await deps.llm.structured(
+        "plan", P.PlanOutput, system, f"Question: {state['question']}"
+    )
 
     # The model proposes; code enforces: cap the count, normalise tags, and drop a year
     # filter the index cannot satisfy (better to search all years than return nothing).
@@ -88,10 +106,14 @@ async def plan(state: ResearchState, deps: Deps) -> dict:
         year = p.fiscal_year if (ticker, p.fiscal_year) in corpus else None
         sub_questions.append(
             SubQuestion(
-                id=f"Q{i}", question=p.question, company=ticker, fiscal_year=year,
-                section=normalize_section(p.section), search_query=p.search_query or p.question,
+                id=f"Q{i}",
+                question=p.question,
+                company=ticker,
+                fiscal_year=year,
+                section=normalize_section(p.section),
+                search_query=p.search_query or p.question,
             )
-        )  # fmt: skip
+        )
     if not sub_questions:
         sub_questions = [SubQuestion(id="Q1", question=state["question"])]
 
@@ -140,25 +162,43 @@ async def extract(state: BranchState, deps: Deps) -> dict:
             continue
         evidence.append(
             Evidence(
-                id=f"{sq.id}-r{round_}-{n}", sub_question_id=sq.id, chunk_id=chunk.id,
-                label=chunk_label(chunk), url=chunk.url, ticker=chunk.ticker,
-                fiscal_year=chunk.fiscal_year, section=chunk.section,
-                quote=q.quote.strip(), passage=chunk.text,
+                id=f"{sq.id}-r{round_}-{n}",
+                sub_question_id=sq.id,
+                chunk_id=chunk.id,
+                label=chunk_label(chunk),
+                url=chunk.url,
+                ticker=chunk.ticker,
+                fiscal_year=chunk.fiscal_year,
+                section=chunk.section,
+                quote=q.quote.strip(),
+                passage=chunk.text,
             )
-        )  # fmt: skip
+        )
 
     sufficient = out.sufficient and bool(evidence)
-    emit("evidence_found", sub_question_id=sq.id, round=round_, sufficient=sufficient,
-         items=[{"label": e.label, "quote": e.quote} for e in evidence])  # fmt: skip
+    emit(
+        "evidence_found",
+        sub_question_id=sq.id,
+        round=round_,
+        sufficient=sufficient,
+        items=[{"label": e.label, "quote": e.quote} for e in evidence],
+    )
     return {
         "raw_evidence": evidence,
         "sufficient": sufficient,
         "round": round_ + 1,
         "query": out.next_query or state["query"],  # the rewritten query for a retry
-        "research_log": [{"sub_question_id": sq.id, "round": round_, "query": state["query"],
-                          "passages": len(passages), "evidence": len(evidence)}],
+        "research_log": [
+            {
+                "sub_question_id": sq.id,
+                "round": round_,
+                "query": state["query"],
+                "passages": len(passages),
+                "evidence": len(evidence),
+            }
+        ],
         "costs": _cost("research", usage),
-    }  # fmt: skip
+    }
 
 
 def should_retry(state: BranchState, max_rounds: int) -> bool:
@@ -264,9 +304,15 @@ async def verify(state: ResearchState, deps: Deps) -> dict:
 
     checks = [results[c.id] for c in claims]
     for claim, check in zip(claims, checks, strict=True):
-        emit("claim_checked", claim_id=claim.id, text=claim.text, citations=claim.citations,
-             supported=check.supported, reasons=check.reasons,
-             revision=state.get("revise_count", 0))  # fmt: skip
+        emit(
+            "claim_checked",
+            claim_id=claim.id,
+            text=claim.text,
+            citations=claim.citations,
+            supported=check.supported,
+            reasons=check.reasons,
+            revision=state.get("revise_count", 0),
+        )
     return {**update, "claims": claims, "checks": checks}
 
 
@@ -293,9 +339,10 @@ async def revise(state: ResearchState, deps: Deps) -> dict:
         if not ch.supported
     ]
     user = (
-        f"Report:\n{state['draft']}\n\nFailed claims:\n" + "\n".join(failed)
+        f"Report:\n{state['draft']}\n\nFailed claims:\n"
+        + "\n".join(failed)
         + f"\n\nEvidence:\n{format_evidence(state.get('evidence', []))}"
-    )  # fmt: skip
+    )
     draft, usage = await deps.llm.text("revise", P.REVISE_SYSTEM, user)
     count = state.get("revise_count", 0) + 1
     emit("revised", revise_count=count, draft=draft, fixed_claims=len(failed))
@@ -312,9 +359,10 @@ def build_report(state: ResearchState, settings: Settings) -> dict:
     stopped = None
     if failed:
         stopped = (
-            "cost limit reached" if total_cost(state.get("costs")) >= settings.max_cost_usd
+            "cost limit reached"
+            if total_cost(state.get("costs")) >= settings.max_cost_usd
             else "revise limit reached"
-        )  # fmt: skip
+        )
     cited = {cid for c in state.get("claims", []) for cid in c.citations}
     return {
         "question": state.get("question", ""),

@@ -41,8 +41,43 @@ CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
 _COLS = "id, ticker, company, fiscal_year, section, section_title, text, url"
 WORD = re.compile(r"[A-Za-z0-9]+")
 STOPWORDS = frozenset(
-    "a an and are as at be by for from has have in is it its of on or that the this to "
-    "was were what which with how did does do our we their".split()
+    [
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "by",
+        "for",
+        "from",
+        "has",
+        "have",
+        "in",
+        "is",
+        "it",
+        "its",
+        "of",
+        "on",
+        "or",
+        "that",
+        "the",
+        "this",
+        "to",
+        "was",
+        "were",
+        "what",
+        "which",
+        "with",
+        "how",
+        "did",
+        "does",
+        "do",
+        "our",
+        "we",
+        "their",
+    ]
 )
 
 
@@ -55,8 +90,10 @@ class Filters:
     def sql(self, table: str = "chunks") -> tuple[str, list]:
         clauses, params = [], []
         for col, val in (
-            ("ticker", self.ticker), ("fiscal_year", self.fiscal_year), ("section", self.section)
-        ):  # fmt: skip
+            ("ticker", self.ticker),
+            ("fiscal_year", self.fiscal_year),
+            ("section", self.section),
+        ):
             if val is not None:
                 clauses.append(f"{table}.{col} = ?")
                 params.append(val)
@@ -104,9 +141,18 @@ class SQLiteStore:
             blob = np.asarray(emb, dtype=np.float32).tobytes()
             cur = self.conn.execute(
                 f"INSERT INTO chunks ({_COLS}, embedding) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (c.id, c.ticker, c.company, c.fiscal_year, c.section, c.section_title,
-                 c.text, c.url, blob),
-            )  # fmt: skip
+                (
+                    c.id,
+                    c.ticker,
+                    c.company,
+                    c.fiscal_year,
+                    c.section,
+                    c.section_title,
+                    c.text,
+                    c.url,
+                    blob,
+                ),
+            )
             self.conn.execute(
                 "INSERT INTO chunks_fts (rowid, header, text) VALUES (?, ?, ?)",
                 (cur.lastrowid, c.header(), c.text),

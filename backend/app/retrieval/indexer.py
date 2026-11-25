@@ -13,19 +13,24 @@ from app.retrieval.store import SQLiteStore
 log = logging.getLogger(__name__)
 
 EMBED_BATCH = 64
+# Exhibit lists and the 10-K summary are boilerplate that only adds noise to search.
+SKIP_SECTIONS = {"15", "16"}
 
 
 def load_chunks(raw_dir: Path, max_chars: int = 1800) -> list[Chunk]:
     chunks: list[Chunk] = []
     for meta, html in iter_raw_filings(raw_dir):
-        sections = parse_10k(html)
+        sections = [s for s in parse_10k(html) if s.code not in SKIP_SECTIONS]
         if not sections:
             log.warning("no Item sections found in %s FY%s", meta.ticker, meta.fiscal_year)
         filing_chunks = chunk_filing(sections, meta, max_chars=max_chars)
         log.info(
             "%s FY%s: %d sections, %d chunks",
-            meta.ticker, meta.fiscal_year, len(sections), len(filing_chunks),
-        )  # fmt: skip
+            meta.ticker,
+            meta.fiscal_year,
+            len(sections),
+            len(filing_chunks),
+        )
         chunks.extend(filing_chunks)
     return chunks
 

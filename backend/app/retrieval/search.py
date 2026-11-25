@@ -37,7 +37,7 @@ SECTION_ALIASES = {
 
 
 def normalize_section(value: str | None) -> str | None:
-    """"Item 1A" / "1a" / "Risk Factors" -> "1A". Unknown -> None (no filter)."""
+    """ "Item 1A" / "1a" / "Risk Factors" -> "1A". Unknown -> None (no filter)."""
     if not value:
         return None
     v = value.strip().lower()
