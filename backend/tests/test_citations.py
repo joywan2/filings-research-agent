@@ -31,3 +31,9 @@ def test_uncited_and_no_info():
 
 def test_strip_citations():
     assert strip_citations("Revenue grew 20% [E1, E2].") == "Revenue grew 20% ."
+
+
+def test_title_lines_without_hash_are_not_claims():
+    md = "**Summary**\nRevenue grew 20% [E1].\nIntel R&D Spending\nIntel spent more."
+    claims = extract_claims(md)
+    assert [c.text for c in claims] == ["Revenue grew 20% [E1].", "Intel spent more."]

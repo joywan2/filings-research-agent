@@ -30,10 +30,17 @@ OUT_DIR = BACKEND_DIR / "data" / "eval_results"
 
 
 def contains(report: str, expected: str) -> bool:
-    if extract_quantities(expected):
-        _, missing = check_numbers(expected, [report])
-        return not missing
-    return expected.lower() in report.lower()
+    """`expected` may list alternatives separated by "|" ("CCG|Client Computing")."""
+    for alt in expected.split("|"):
+        alt = alt.strip()
+        if extract_quantities(alt):
+            # quotes=[]: no derived percentages here, the report must state the number.
+            _, missing = check_numbers(alt, [report], quotes=[])
+            if not missing:
+                return True
+        elif alt.lower() in report.lower():
+            return True
+    return False
 
 
 def grade(item: dict, report: dict) -> str:
@@ -69,6 +76,8 @@ async def main() -> None:
             grades[item["id"]] = "error"
             continue
         grades[item["id"]] = grade(item, report)
+        (OUT_DIR / "reports").mkdir(exist_ok=True)
+        (OUT_DIR / "reports" / f"{item['id']}.json").write_text(json.dumps(report, indent=1))
         supported += report["supported_claims"]
         total += report["total_claims"]
         cost += report["total_cost_usd"]

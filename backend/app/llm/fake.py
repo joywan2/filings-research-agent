@@ -127,6 +127,7 @@ class OfflineLLM:
                 company=t,
                 section=section,
                 search_query=question,
+                period="specific" if year else "any",
                 fiscal_year=int(year.group(1)) if year else None,
             )
             for t in tickers or [None]

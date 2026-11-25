@@ -58,6 +58,7 @@ def plan_for(*tickers, year=2024, section="7"):
             PlannedSubQuestion(
                 question=f"About {t}",
                 company=t,
+                period="specific",
                 fiscal_year=year,
                 section=section,
                 search_query=f"{t} query",
@@ -224,6 +225,7 @@ async def test_planner_output_is_normalised_and_capped():
                     PlannedSubQuestion(
                         question=f"q{i}",
                         company="acme robotics",
+                        period="specific",
                         fiscal_year=1999,
                         section="Item 7",
                         search_query="",
@@ -299,3 +301,15 @@ async def test_failed_run_resumes_from_checkpoint_without_redoing_research():
     assert all(c.supported for c in state["checks"])
     calls = [n for n, _ in llm.calls]
     assert calls.count("plan") == 1 and calls.count("research") == 1  # not redone
+
+
+def test_resolve_year():
+    from app.agent.nodes import resolve_year
+
+    assert resolve_year("latest", None, [2025, 2026]) == 2026
+    assert resolve_year("previous", None, [2026, 2025]) == 2025
+    assert resolve_year("previous", None, [2026]) is None
+    assert resolve_year("specific", 2025, [2025, 2026]) == 2025
+    assert resolve_year("specific", 2019, [2025, 2026]) is None
+    assert resolve_year("any", 2025, [2025, 2026]) is None
+    assert resolve_year("latest", None, []) is None

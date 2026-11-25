@@ -86,11 +86,15 @@ def chunk_label(c: Chunk) -> str:
 async def plan(state: ResearchState, deps: Deps) -> dict:
     s = deps.settings
     corpus = deps.retriever.corpus()
-    tickers = sorted({t for t, _ in corpus})
-    years = sorted({y for _, y in corpus})
+    years_by_ticker: dict[str, list[int]] = {}
+    for t, y in sorted(corpus):
+        years_by_ticker.setdefault(t, []).append(y)
+    companies = "\n".join(
+        f"- {t}: {company_name(t)} (FY{', FY'.join(map(str, ys))})"
+        for t, ys in years_by_ticker.items()
+    )
     system = P.PLAN_SYSTEM.format(
-        companies=", ".join(f"{t}: {company_name(t)}" for t in tickers) or "(none)",
-        years=", ".join(map(str, years)) or "(none)",
+        companies=companies or "(none)",
         min_n=1,
         max_n=s.max_sub_questions,
     )
@@ -98,12 +102,12 @@ async def plan(state: ResearchState, deps: Deps) -> dict:
         "plan", P.PlanOutput, system, f"Question: {state['question']}"
     )
 
-    # The model proposes; code enforces: cap the count, normalise tags, and drop a year
-    # filter the index cannot satisfy (better to search all years than return nothing).
+    # The model proposes; code enforces: cap the count, normalise tags, and turn the
+    # period into a year (the model cannot know which year is "latest" in our index).
     sub_questions = []
     for i, p in enumerate(out.sub_questions[: s.max_sub_questions], start=1):
         ticker = normalize_company(p.company)
-        year = p.fiscal_year if (ticker, p.fiscal_year) in corpus else None
+        year = resolve_year(p.period, p.fiscal_year, years_by_ticker.get(ticker or "", []))
         sub_questions.append(
             SubQuestion(
                 id=f"Q{i}",
@@ -119,6 +123,21 @@ async def plan(state: ResearchState, deps: Deps) -> dict:
 
     emit("plan_created", sub_questions=[q.model_dump() for q in sub_questions])
     return {"sub_questions": sub_questions, "revise_count": 0, "costs": _cost("plan", usage)}
+
+
+def resolve_year(period: str, fiscal_year: int | None, available: list[int]) -> int | None:
+    """ "latest" -> newest indexed year, "previous" -> the one before. A specific year the
+    index does not have becomes None: better to search all years than return nothing."""
+    years = sorted(available)
+    if not years:
+        return None
+    if period == "latest":
+        return years[-1]
+    if period == "previous":
+        return years[-2] if len(years) > 1 else None
+    if period == "specific" and fiscal_year in years:
+        return fiscal_year
+    return None
 
 
 # ======================================================================== research subgraph

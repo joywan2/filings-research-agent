@@ -64,6 +64,8 @@ def extract_claims(markdown: str) -> list[Claim]:
             continue
         line = re.sub(r"^([-*+]|\d+[.)])\s+", "", line)  # list markers
         line = re.sub(r"\*\*|__", "", line)  # bold
+        if is_heading_line(line):
+            continue
         for sentence in _sentences(line):
             if len(strip_citations(sentence)) < 3:
                 continue
@@ -71,6 +73,17 @@ def extract_claims(markdown: str) -> list[Claim]:
                 Claim(id=len(claims) + 1, text=sentence, citations=citation_ids(sentence))
             )
     return claims
+
+
+def is_heading_line(line: str) -> bool:
+    """A bold or plain title like "Summary" or "AMD R&D Spending": a few words, no
+    sentence punctuation, no numbers, no citation. Not a factual claim."""
+    return (
+        len(line.split()) <= 8
+        and not re.search(r"[.!?;:]$", line)
+        and not re.search(r"\d", line)
+        and not CITATION.search(line)
+    )
 
 
 def is_no_info_statement(text: str) -> bool:
