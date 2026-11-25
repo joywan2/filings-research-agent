@@ -1,0 +1,1369 @@
+{
+ "slug": "nvidia-vs-amd-data-center",
+ "kind": "recorded",
+ "question": "Compare NVIDIA's and AMD's data-center revenue growth in their most recent fiscal year and the main risks each one lists.",
+ "recorded_at": "2026-11-25T00:52:07+00:00",
+ "models": {
+  "small": "gpt-4.1-mini",
+  "large": "gpt-4.1",
+  "embedding": "text-embedding-3-small"
+ },
+ "events": [
+  {
+   "type": "run_started",
+   "question": "Compare NVIDIA's and AMD's data-center revenue growth in their most recent fiscal year and the main risks each one lists.",
+   "t_ms": 0
+  },
+  {
+   "type": "plan_created",
+   "sub_questions": [
+    {
+     "id": "Q1",
+     "question": "What was NVIDIA's data-center revenue growth in the most recent fiscal year compared to the prior year?",
+     "company": "NVDA",
+     "fiscal_year": 2026,
+     "section": "7",
+     "search_query": "data center revenue growth year over year"
+    },
+    {
+     "id": "Q2",
+     "question": "What was AMD's data-center revenue growth in the most recent fiscal year compared to the prior year?",
+     "company": "AMD",
+     "fiscal_year": 2025,
+     "section": "7",
+     "search_query": "data center revenue growth year over year"
+    },
+    {
+     "id": "Q3",
+     "question": "What are the main risks listed by NVIDIA in the most recent fiscal year?",
+     "company": "NVDA",
+     "fiscal_year": 2026,
+     "section": "1A",
+     "search_query": "risk factors summary"
+    },
+    {
+     "id": "Q4",
+     "question": "What are the main risks listed by AMD in the most recent fiscal year?",
+     "company": "AMD",
+     "fiscal_year": 2025,
+     "section": "1A",
+     "search_query": "risk factors summary"
+    }
+   ],
+   "t_ms": 1677
+  },
+  {
+   "type": "cost_update",
+   "node": "plan",
+   "usd": 0.002704,
+   "input_tokens": 552,
+   "output_tokens": 200,
+   "t_ms": 1677
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "query": "data center revenue growth year over year",
+   "filters": {
+    "company": "NVDA",
+    "year": 2026,
+    "section": "7"
+   },
+   "t_ms": 1680
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q2",
+   "round": 1,
+   "query": "data center revenue growth year over year",
+   "filters": {
+    "company": "AMD",
+    "year": 2025,
+    "section": "7"
+   },
+   "t_ms": 1680
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q3",
+   "round": 1,
+   "query": "risk factors summary",
+   "filters": {
+    "company": "NVDA",
+    "year": 2026,
+    "section": "1A"
+   },
+   "t_ms": 1680
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q4",
+   "round": 1,
+   "query": "risk factors summary",
+   "filters": {
+    "company": "AMD",
+    "year": 2025,
+    "section": "1A"
+   },
+   "t_ms": 1680
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "sufficient": true,
+   "items": [
+    {
+     "label": "NVDA FY2026 \u00b7 Item 7 Management's Discussion and Analysis of Financial Condition and Results of Operations",
+     "quote": "Data Center revenue for fiscal year 2026 was up 68% from a year ago."
+    }
+   ],
+   "t_ms": 3023
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0010368,
+   "input_tokens": 2420,
+   "output_tokens": 43,
+   "t_ms": 3023
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q2",
+   "round": 1,
+   "sufficient": true,
+   "items": [
+    {
+     "label": "AMD FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+     "quote": "Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC\u2122 processors and AMD Instinct\u2122 MI350 Series GPUs."
+    },
+    {
+     "label": "AMD FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+     "quote": "Data Center net revenue of $16.6 billion in 2025 increased by 32%, compared to net revenue of $12.6 billion in 2024."
+    }
+   ],
+   "t_ms": 3720
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0013072000000000001,
+   "input_tokens": 2792,
+   "output_tokens": 119,
+   "t_ms": 3720
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q4",
+   "round": 1,
+   "sufficient": true,
+   "items": [
+    {
+     "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+     "quote": "The following is a summary of the principal risks that could adversely affect our business, financial condition and results of operations.\nEconomic and Strategic Risks\n\u2022The markets in which our products are sold are highly competitive and rapidly evolving.\n\u2022The semiconductor industry is highly cyclical and has experienced severe downturns.\n\u2022The demand for our products depends in part on the market conditions in the industries into which they are sold.\n\u2022The success of our business depends on our ability to introduce products on a timely basis with features and performance levels that provide value to our customers while supporting significant industry transitions.\n\u2022The loss of a significant customer may have a material adverse effect on us.\n\u2022Economic and market uncertainty may adversely impact our business and operating results.\n\u2022Our operating results are subject to quarterly and seasonal sales patterns.\n\u2022If we cannot adequately protect our technology or other intellectual property through patents, copyrights, trade secrets, trademarks and other measures, we may lose a competitive advantage and incur significant expenses.\n\u2022Unfavorable currency exchange rate fluctuations could adversely affect us.\nOperational and Technology Risks"
+    },
+    {
+     "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+     "quote": "Cyberattacks have and may come into our IT Systems through the compromise of users\u2019 access credentials or those of third-party IT systems or untrusted assets. Users\u2019 access credentials can be compromised by phishing, vishing, smishing, multi-factor authentication (MFA) prompt bombing, hacking, or other social engineering, cybersecurity, theft activities, or unintentional disclosure due to a human error."
+    },
+    {
+     "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+     "quote": "Evolving expectations from governments, investors, customers and other stakeholders regarding corporate responsibility matters could result in additional costs, harm to our reputation and a loss of customers."
+    },
+    {
+     "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+     "quote": "\u2022The agreements governing our notes, our guarantee of Xilinx\u2019s notes and the Revolving Credit Agreement.\n\u2022We may be required to satisfy financial obligations under guarantees and other commercial commitments.\nMerger, Acquisition, Divestiture, and Integration Risks\n\u2022Acquisitions, joint ventures, and/or investments, and the failure to integrate acquired businesses may fail to materialize their anticipated benefits and could disrupt our business.\n\u2022Any impairment of our tangible, definite-lived intangible or indefinite-lived intangible assets, including goodwill, may adversely impact our financial position and results of operations.\nGeneral Risks\n\u2022Our worldwide operations are subject to political, legal and economic risks and natural disasters.\n\u2022We may incur future impairments of our technology license purchases.\n\u2022Our inability to continue to attract and retain key employees may hinder our business.\n\u2022Our stock price is subject to volatility."
+    },
+    {
+     "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+     "quote": "General Risks\nOur worldwide operations are subject to political, legal and economic risks and natural disasters, which could have a material adverse effect on us.\nWe maintain operations around the world, including in the United States, Canada, Europe, Australia, Latin America and Asia. We rely on third-party wafer foundries in the United States, Europe and Asia. Nearly all product assembly and final testing of our products is performed at third-party operated manufacturing facilities, in China, Malaysia and Taiwan. Our shipping services are provided by third-party subcontractors. We also have international sales operations. International sales, as a percent of net revenue, were 67% for the year ended December 27, 2025. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future."
+    }
+   ],
+   "t_ms": 10399
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0016336000000000002,
+   "input_tokens": 1172,
+   "output_tokens": 728,
+   "t_ms": 10399
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q3",
+   "round": 1,
+   "sufficient": true,
+   "items": [
+    {
+     "label": "NVDA FY2026 \u00b7 Item 1A Risk Factors",
+     "quote": "We also face risks related to business trends that may be influenced by climate change concerns. Our business could be negatively impacted by concerns around the high absolute energy requirements of our GPUs, despite their much more energy efficient design and operation relative to alternative computing platforms.\nWe may not be able to realize the potential benefits of business investments or acquisitions, and we may not be able to successfully integrate acquired companies, which could hurt our ability to grow our business, develop new products or sell our products."
+    },
+    {
+     "label": "NVDA FY2026 \u00b7 Item 1A Risk Factors",
+     "quote": "We are increasing our U.S.-based manufacturing and investing in specialized equipment and processes to support domestic production. We may experience delays or difficulties in scaling production as planned. Our ability to increase manufacturing capabilities will depend on the domestic manufacturing ecosystem's capacity to ramp production supply to the required volume timely. Delays or shortfalls could impact our ability to meet demand."
+    },
+    {
+     "label": "NVDA FY2026 \u00b7 Item 1A Risk Factors",
+     "quote": "Adverse developments affecting financial institutions, such as bank failures or instability, or concerns or speculation about similar events or risks, could lead to market-wide liquidity problems and other disruptions, which could impact our customers\u2019 ability to fulfill their payment obligations to us, our vendors\u2019 ability to fulfill their contractual obligations to us, or our ability to fulfill our own obligations.\nAdditionally, we maintain a portfolio of liquid investments for cash management purposes, including various holdings, types, and maturities. These investments are subject to general credit, liquidity, market and interest rate risks, which may be exacerbated by market downturns or events that affect global financial markets, as described above. A majority of our investment portfolio comprises USG securities. A decline in global financial markets for long periods or a downgrade of the USG credit rating due to an actual or threatened default on government debt could result in higher interest rates, a decline in the value of the U.S. dollar, reduced market liquidity or other adverse conditions. These factors could cause an unrealized or realized loss position in our investments or require us to record impairment charges.\nInternational sales and operations are a significant part of our business, which exposes us to risks that could harm our business."
+    },
+    {
+     "label": "NVDA FY2026 \u00b7 Item 1A Risk Factors",
+     "quote": "Commercial arrangements expose us to counterparty risks.\nWe have entered and may in the future enter into commercial arrangements, including long-term capacity purchase obligations and financial guarantees, and have been asked to offer financing arrangements to support our customers\u2019 and partners\u2019 buildout of datacenter infrastructure. We have not entered into any financing arrangements. Commercial arrangements expose us to counterparty risk, including customers' or partners' inability to fulfill their financial commitments and secure necessary financing or infrastructure, the occurrence of significant project delays, and counterparty financial distress or insolvency, all of which may negatively impact our business, financial condition, or results of operations. Financing arrangements, if undertaken, may in some circumstances result in lower upfront cash flows associated with extended payment terms or payment terms made over a multi-year term and may increase credit risk.\nIf we are unable to attract, retain and motivate our executives and key employees, our business may be harmed."
+    }
+   ],
+   "t_ms": 14775
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0028252,
+   "input_tokens": 1611,
+   "output_tokens": 1363,
+   "t_ms": 14775
+  },
+  {
+   "type": "draft_written",
+   "draft": "NVIDIA\u2019s data center revenue grew 68% in its most recent fiscal year, significantly outpacing AMD\u2019s 32% growth in the same segment. Both companies highlight a range of risks, including competitive markets, supply chain dependencies, and international operations, but NVIDIA emphasizes risks related to manufacturing scale-up, financial market instability, and energy concerns, while AMD focuses on industry cyclicality, customer concentration, cybersecurity, and integration of acquisitions [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12].\n\n## Data Center Revenue Growth\n\nNVIDIA reported that its data center revenue for fiscal year 2026 was up 68% from the previous year [E1]. AMD\u2019s data center net revenue increased by 32% in 2025, rising from $12.6 billion in 2024 to $16.6 billion in 2025 [E2, E3].\n\n## Main Risks Listed by NVIDIA\n\nNVIDIA lists several principal risks:\n- Risks related to climate change concerns, particularly the high energy requirements of GPUs [E4].\n- Potential failure to realize benefits from business investments or acquisitions, and challenges in integrating acquired companies [E4].\n- Delays or difficulties in scaling U.S.-based manufacturing and reliance on the domestic manufacturing ecosystem [E5].\n- Exposure to financial market instability, including risks from bank failures, liquidity problems, and fluctuations in the value of investments, especially those tied to U.S. government securities [E6].\n- Risks associated with international sales and operations [E6].\n- Counterparty risks from commercial arrangements, including long-term capacity purchase obligations and potential customer or partner financial distress [E7].\n- Challenges in attracting and retaining key employees [E7].\n\n## Main Risks Listed by AMD\n\nAMD\u2019s principal risks include:\n- Highly competitive and rapidly evolving markets, and the cyclical nature of the semiconductor industry [E8].\n- Dependence on market conditions in industries where its products are sold, and the need to introduce competitive products on time [E8].\n- Customer concentration risk, where the loss of a significant customer could materially affect the company [E8].\n- Economic and market uncertainty, as well as unfavorable currency exchange rate fluctuations [E8].\n- Cybersecurity threats, including credential compromise and social engineering attacks [E9].\n- Evolving expectations regarding corporate responsibility, which could increase costs or harm reputation [E10].\n- Risks related to financial obligations, integration of acquisitions, and potential asset impairments [E11].\n- Exposure to political, legal, and economic risks, natural disasters, and reliance on third-party manufacturing and international sales [E12].\n- Risks in attracting and retaining key employees, and stock price volatility [E11].",
+   "t_ms": 18630
+  },
+  {
+   "type": "cost_update",
+   "node": "write",
+   "usd": 0.008234,
+   "input_tokens": 1861,
+   "output_tokens": 564,
+   "t_ms": 18630
+  },
+  {
+   "type": "cost_update",
+   "node": "verify",
+   "usd": 0.004342,
+   "input_tokens": 7571,
+   "output_tokens": 821,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 1,
+   "text": "NVIDIA\u2019s data center revenue grew 68% in its most recent fiscal year, significantly outpacing AMD\u2019s 32% growth in the same segment.",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 2,
+   "text": "Both companies highlight a range of risks, including competitive markets, supply chain dependencies, and international operations, but NVIDIA emphasizes risks related to manufacturing scale-up, financial market instability, and energy concerns, while AMD focuses on industry cyclicality, customer concentration, cybersecurity, and integration of acquisitions [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12].",
+   "citations": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 3,
+   "text": "NVIDIA reported that its data center revenue for fiscal year 2026 was up 68% from the previous year [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 4,
+   "text": "AMD\u2019s data center net revenue increased by 32% in 2025, rising from $12.6 billion in 2024 to $16.6 billion in 2025 [E2, E3].",
+   "citations": [
+    "E2",
+    "E3"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 5,
+   "text": "NVIDIA lists several principal risks:",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 6,
+   "text": "Risks related to climate change concerns, particularly the high energy requirements of GPUs [E4].",
+   "citations": [
+    "E4"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 7,
+   "text": "Potential failure to realize benefits from business investments or acquisitions, and challenges in integrating acquired companies [E4].",
+   "citations": [
+    "E4"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 8,
+   "text": "Delays or difficulties in scaling U.S.-based manufacturing and reliance on the domestic manufacturing ecosystem [E5].",
+   "citations": [
+    "E5"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 9,
+   "text": "Exposure to financial market instability, including risks from bank failures, liquidity problems, and fluctuations in the value of investments, especially those tied to U.S. government securities [E6].",
+   "citations": [
+    "E6"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 10,
+   "text": "Risks associated with international sales and operations [E6].",
+   "citations": [
+    "E6"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 11,
+   "text": "Counterparty risks from commercial arrangements, including long-term capacity purchase obligations and potential customer or partner financial distress [E7].",
+   "citations": [
+    "E7"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 12,
+   "text": "Challenges in attracting and retaining key employees [E7].",
+   "citations": [
+    "E7"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 13,
+   "text": "AMD\u2019s principal risks include:",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 14,
+   "text": "Highly competitive and rapidly evolving markets, and the cyclical nature of the semiconductor industry [E8].",
+   "citations": [
+    "E8"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 15,
+   "text": "Dependence on market conditions in industries where its products are sold, and the need to introduce competitive products on time [E8].",
+   "citations": [
+    "E8"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 16,
+   "text": "Customer concentration risk, where the loss of a significant customer could materially affect the company [E8].",
+   "citations": [
+    "E8"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 17,
+   "text": "Economic and market uncertainty, as well as unfavorable currency exchange rate fluctuations [E8].",
+   "citations": [
+    "E8"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 18,
+   "text": "Cybersecurity threats, including credential compromise and social engineering attacks [E9].",
+   "citations": [
+    "E9"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 19,
+   "text": "Evolving expectations regarding corporate responsibility, which could increase costs or harm reputation [E10].",
+   "citations": [
+    "E10"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 20,
+   "text": "Risks related to financial obligations, integration of acquisitions, and potential asset impairments [E11].",
+   "citations": [
+    "E11"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 21,
+   "text": "Exposure to political, legal, and economic risks, natural disasters, and reliance on third-party manufacturing and international sales [E12].",
+   "citations": [
+    "E12"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 22,
+   "text": "Risks in attracting and retaining key employees, and stock price volatility [E11].",
+   "citations": [
+    "E11"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 25289
+  },
+  {
+   "type": "revised",
+   "revise_count": 1,
+   "draft": "NVIDIA\u2019s data center revenue grew 68% in its most recent fiscal year, significantly outpacing AMD\u2019s 32% growth in the same segment [E1, E2, E3]. Both companies highlight a range of risks, including competitive markets, supply chain dependencies, and international operations, but NVIDIA emphasizes risks related to manufacturing scale-up, financial market instability, and energy concerns, while AMD focuses on industry cyclicality, customer concentration, cybersecurity, and integration of acquisitions [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12].\n\n## Data Center Revenue Growth\n\nNVIDIA reported that its data center revenue for fiscal year 2026 was up 68% from the previous year [E1]. AMD\u2019s data center net revenue increased by 32% in 2025, rising from $12.6 billion in 2024 to $16.6 billion in 2025 [E2, E3].\n\n## Main Risks Listed by NVIDIA\n\nNVIDIA lists several principal risks [E4, E5, E6, E7]:\n- Risks related to climate change concerns, particularly the high energy requirements of GPUs [E4].\n- Potential failure to realize benefits from business investments or acquisitions, and challenges in integrating acquired companies [E4].\n- Delays or difficulties in scaling U.S.-based manufacturing and reliance on the domestic manufacturing ecosystem [E5].\n- Exposure to financial market instability, including risks from bank failures, liquidity problems, and fluctuations in the value of investments, especially those tied to U.S. government securities [E6].\n- Risks associated with international sales and operations [E6].\n- Counterparty risks from commercial arrangements, including long-term capacity purchase obligations and potential customer or partner financial distress [E7].\n- Challenges in attracting and retaining key employees [E7].\n\n## Main Risks Listed by AMD\n\nAMD\u2019s principal risks include [E8, E9, E10, E11, E12]:\n- Highly competitive and rapidly evolving markets, and the cyclical nature of the semiconductor industry [E8].\n- Dependence on market conditions in industries where its products are sold, and the need to introduce competitive products on time [E8].\n- Customer concentration risk, where the loss of a significant customer could materially affect the company [E8].\n- Economic and market uncertainty, as well as unfavorable currency exchange rate fluctuations [E8].\n- Cybersecurity threats, including credential compromise and social engineering attacks [E9].\n- Evolving expectations regarding corporate responsibility, which could increase costs or harm reputation [E10].\n- Risks related to financial obligations, integration of acquisitions, and potential asset impairments [E11].\n- Exposure to political, legal, and economic risks, natural disasters, and reliance on third-party manufacturing and international sales [E12].\n- Risks in attracting and retaining key employees, and stock price volatility [E11].",
+   "fixed_claims": 3,
+   "t_ms": 28676
+  },
+  {
+   "type": "cost_update",
+   "node": "revise",
+   "usd": 0.009434,
+   "input_tokens": 2317,
+   "output_tokens": 600,
+   "t_ms": 28676
+  },
+  {
+   "type": "cost_update",
+   "node": "verify",
+   "usd": 0.005662,
+   "input_tokens": 10251,
+   "output_tokens": 976,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 1,
+   "text": "NVIDIA\u2019s data center revenue grew 68% in its most recent fiscal year, significantly outpacing AMD\u2019s 32% growth in the same segment [E1, E2, E3].",
+   "citations": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 2,
+   "text": "Both companies highlight a range of risks, including competitive markets, supply chain dependencies, and international operations, but NVIDIA emphasizes risks related to manufacturing scale-up, financial market instability, and energy concerns, while AMD focuses on industry cyclicality, customer concentration, cybersecurity, and integration of acquisitions [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12].",
+   "citations": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 3,
+   "text": "NVIDIA reported that its data center revenue for fiscal year 2026 was up 68% from the previous year [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 4,
+   "text": "AMD\u2019s data center net revenue increased by 32% in 2025, rising from $12.6 billion in 2024 to $16.6 billion in 2025 [E2, E3].",
+   "citations": [
+    "E2",
+    "E3"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 5,
+   "text": "NVIDIA lists several principal risks [E4, E5, E6, E7]:",
+   "citations": [
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 6,
+   "text": "Risks related to climate change concerns, particularly the high energy requirements of GPUs [E4].",
+   "citations": [
+    "E4"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 7,
+   "text": "Potential failure to realize benefits from business investments or acquisitions, and challenges in integrating acquired companies [E4].",
+   "citations": [
+    "E4"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 8,
+   "text": "Delays or difficulties in scaling U.S.-based manufacturing and reliance on the domestic manufacturing ecosystem [E5].",
+   "citations": [
+    "E5"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 9,
+   "text": "Exposure to financial market instability, including risks from bank failures, liquidity problems, and fluctuations in the value of investments, especially those tied to U.S. government securities [E6].",
+   "citations": [
+    "E6"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 10,
+   "text": "Risks associated with international sales and operations [E6].",
+   "citations": [
+    "E6"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 11,
+   "text": "Counterparty risks from commercial arrangements, including long-term capacity purchase obligations and potential customer or partner financial distress [E7].",
+   "citations": [
+    "E7"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 12,
+   "text": "Challenges in attracting and retaining key employees [E7].",
+   "citations": [
+    "E7"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 13,
+   "text": "AMD\u2019s principal risks include [E8, E9, E10, E11, E12]:",
+   "citations": [
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37244
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 14,
+   "text": "Highly competitive and rapidly evolving markets, and the cyclical nature of the semiconductor industry [E8].",
+   "citations": [
+    "E8"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37245
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 15,
+   "text": "Dependence on market conditions in industries where its products are sold, and the need to introduce competitive products on time [E8].",
+   "citations": [
+    "E8"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37245
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 16,
+   "text": "Customer concentration risk, where the loss of a significant customer could materially affect the company [E8].",
+   "citations": [
+    "E8"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37245
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 17,
+   "text": "Economic and market uncertainty, as well as unfavorable currency exchange rate fluctuations [E8].",
+   "citations": [
+    "E8"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37245
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 18,
+   "text": "Cybersecurity threats, including credential compromise and social engineering attacks [E9].",
+   "citations": [
+    "E9"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37245
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 19,
+   "text": "Evolving expectations regarding corporate responsibility, which could increase costs or harm reputation [E10].",
+   "citations": [
+    "E10"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37245
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 20,
+   "text": "Risks related to financial obligations, integration of acquisitions, and potential asset impairments [E11].",
+   "citations": [
+    "E11"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37245
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 21,
+   "text": "Exposure to political, legal, and economic risks, natural disasters, and reliance on third-party manufacturing and international sales [E12].",
+   "citations": [
+    "E12"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37245
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 22,
+   "text": "Risks in attracting and retaining key employees, and stock price volatility [E11].",
+   "citations": [
+    "E11"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 37245
+  },
+  {
+   "type": "report_done",
+   "report": {
+    "question": "Compare NVIDIA's and AMD's data-center revenue growth in their most recent fiscal year and the main risks each one lists.",
+    "report": "NVIDIA\u2019s data center revenue grew 68% in its most recent fiscal year, significantly outpacing AMD\u2019s 32% growth in the same segment [E1, E2, E3]. Both companies highlight a range of risks, including competitive markets, supply chain dependencies, and international operations, but NVIDIA emphasizes risks related to manufacturing scale-up, financial market instability, and energy concerns, while AMD focuses on industry cyclicality, customer concentration, cybersecurity, and integration of acquisitions [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12].\n\n## Data Center Revenue Growth\n\nNVIDIA reported that its data center revenue for fiscal year 2026 was up 68% from the previous year [E1]. AMD\u2019s data center net revenue increased by 32% in 2025, rising from $12.6 billion in 2024 to $16.6 billion in 2025 [E2, E3].\n\n## Main Risks Listed by NVIDIA\n\nNVIDIA lists several principal risks [E4, E5, E6, E7]:\n- Risks related to climate change concerns, particularly the high energy requirements of GPUs [E4].\n- Potential failure to realize benefits from business investments or acquisitions, and challenges in integrating acquired companies [E4].\n- Delays or difficulties in scaling U.S.-based manufacturing and reliance on the domestic manufacturing ecosystem [E5].\n- Exposure to financial market instability, including risks from bank failures, liquidity problems, and fluctuations in the value of investments, especially those tied to U.S. government securities [E6].\n- Risks associated with international sales and operations [E6].\n- Counterparty risks from commercial arrangements, including long-term capacity purchase obligations and potential customer or partner financial distress [E7].\n- Challenges in attracting and retaining key employees [E7].\n\n## Main Risks Listed by AMD\n\nAMD\u2019s principal risks include [E8, E9, E10, E11, E12]:\n- Highly competitive and rapidly evolving markets, and the cyclical nature of the semiconductor industry [E8].\n- Dependence on market conditions in industries where its products are sold, and the need to introduce competitive products on time [E8].\n- Customer concentration risk, where the loss of a significant customer could materially affect the company [E8].\n- Economic and market uncertainty, as well as unfavorable currency exchange rate fluctuations [E8].\n- Cybersecurity threats, including credential compromise and social engineering attacks [E9].\n- Evolving expectations regarding corporate responsibility, which could increase costs or harm reputation [E10].\n- Risks related to financial obligations, integration of acquisitions, and potential asset impairments [E11].\n- Exposure to political, legal, and economic risks, natural disasters, and reliance on third-party manufacturing and international sales [E12].\n- Risks in attracting and retaining key employees, and stock price volatility [E11].",
+    "sub_questions": [
+     {
+      "id": "Q1",
+      "question": "What was NVIDIA's data-center revenue growth in the most recent fiscal year compared to the prior year?",
+      "company": "NVDA",
+      "fiscal_year": 2026,
+      "section": "7",
+      "search_query": "data center revenue growth year over year"
+     },
+     {
+      "id": "Q2",
+      "question": "What was AMD's data-center revenue growth in the most recent fiscal year compared to the prior year?",
+      "company": "AMD",
+      "fiscal_year": 2025,
+      "section": "7",
+      "search_query": "data center revenue growth year over year"
+     },
+     {
+      "id": "Q3",
+      "question": "What are the main risks listed by NVIDIA in the most recent fiscal year?",
+      "company": "NVDA",
+      "fiscal_year": 2026,
+      "section": "1A",
+      "search_query": "risk factors summary"
+     },
+     {
+      "id": "Q4",
+      "question": "What are the main risks listed by AMD in the most recent fiscal year?",
+      "company": "AMD",
+      "fiscal_year": 2025,
+      "section": "1A",
+      "search_query": "risk factors summary"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "sub_question_id": "Q1",
+      "chunk_id": "NVDA-2026-7-005",
+      "label": "NVDA FY2026 \u00b7 Item 7 Management's Discussion and Analysis of Financial Condition and Results of Operations",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "ticker": "NVDA",
+      "fiscal_year": 2026,
+      "section": "7",
+      "quote": "Data Center revenue for fiscal year 2026 was up 68% from a year ago.",
+      "passage": "Net income per diluted share | $4.90 | $2.94 | Up 67%\nRevenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago.\nData Center revenue for fiscal year 2026 was up 68% from a year ago. The strong year-on-year growth was driven by the major platform shifts \u2013 accelerated computing and AI.\nGaming revenue for fiscal year 2026 was up 41% from a year ago, driven by strong Blackwell demand. We expect supply constraints to be a headwind to Gaming in the first quarter of fiscal 2027 and beyond.\nProfessional Visualization revenue for fiscal year 2026 was up 70% from a year ago, driven by exceptional demand for Blackwell as well as the launch of our new DGX Spark.\nAutomotive revenue for fiscal year 2026 was up 39% from a year ago, driven by continued adoption of our self-driving platforms.\nGross margin decreased in fiscal year 2026 as our business model transitioned from offering Hopper HGX systems to Blackwell full-scale datacenter solutions. The gross margin decrease was also impacted by a $4.5 billion charge associated with H20 excess inventory and purchase obligations.\nOperating expenses for fiscal year 2026 were up 41% from a year ago, driven by higher compensation and benefits expenses due to employee growth and compute and infrastructure costs.\nCritical Accounting Estimates"
+     },
+     {
+      "id": "E2",
+      "sub_question_id": "Q2",
+      "chunk_id": "AMD-2025-7-001",
+      "label": "AMD FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "ticker": "AMD",
+      "fiscal_year": 2025,
+      "section": "7",
+      "quote": "Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC\u2122 processors and AMD Instinct\u2122 MI350 Series GPUs.",
+      "passage": "Overview\nIn 2025, we delivered strong annual revenue growth with net revenue increasing 34% to $34.6 billion, compared to $25.8 billion in 2024. This growth was driven by the performance of our Data Center and Client and Gaming segments. Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC\u2122 processors and AMD Instinct\u2122 MI350 Series GPUs. Client and Gaming segment net revenue of $14.6 billion in 2025 increased by 51% compared to $9.6 billion in 2024, primarily driven by strong demand for our AMD Ryzen\u2122 processors, semi-custom game consoles SoCs and Radeon\u2122 gaming GPUs. The increase in annual net revenue was partially offset by a decrease in net revenue in our Embedded segment. Embedded net revenue of $3.5 billion decreased by 3% compared to net revenue of $3.6 billion in 2024, as certain end market demand remained mixed.\nGross margin of 50% increased by 1% compared to 49% in 2024, primarily due to product mix partially offset by approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct\u2122 MI308 Data Center GPU products.\nCash, cash equivalents and short-term investments as of December 27, 2025 were $10.6 billion, compared to $5.1 billion at the end of 2024. Our aggregate principal amount of total debt as of December 27, 2025 was $3.3 billion, compared to $1.8 billion as of December 28, 2024."
+     },
+     {
+      "id": "E3",
+      "sub_question_id": "Q2",
+      "chunk_id": "AMD-2025-7-018",
+      "label": "AMD FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "ticker": "AMD",
+      "fiscal_year": 2025,
+      "section": "7",
+      "quote": "Data Center net revenue of $16.6 billion in 2025 increased by 32%, compared to net revenue of $12.6 billion in 2024.",
+      "passage": "Data Center\nData Center net revenue of $16.6 billion in 2025 increased by 32%, compared to net revenue of $12.6 billion in 2024. The increase was primarily driven by strong demand for our AMD EPYC\u2122 processors and AMD Instinct\u2122 GPU accelerators.\nData Center operating income was $3.6 billion in 2025, compared to operating income of $3.5 billion in 2024. The increase in operating income was primarily due to higher revenue, partially offset by higher cost of sales, approximately $440 million of net inventory and related charges associated with the U.S. government export control on AMD Instinct\u2122 MI308 Data Center GPU products and higher operating expenses.\nClient and Gaming\nClient and Gaming net revenue of $14.6 billion in 2025 increased by 51%, compared to net revenue of $9.6 billion in 2024.\nClient net revenue of $10.6 billion in 2025 increased by 51%, compared to net revenue of $7.1 billion in 2024, primarily driven by a 31% increase in unit shipments of processors and a 15% increase in average selling price of processors, reflecting strong demand for AMD desktop and mobile Ryzen processors.\nGaming net revenue of $3.9 billion in 2025 increased by 51%, compared to net revenue of $2.6 billion in 2024. The increase was primarily driven by higher semi-custom revenue and strong demand of our Radeon\u2122 gaming GPUs.\nClient and Gaming operating income was $2.9 billion in 2025, compared to operating income of $1.2 billion in 2024. The increase in operating income was primarily driven by higher revenue, partially offset by higher cost of sales and operating expenses.\nEmbedded\nEmbedded net revenue of $3.5 billion in 2025 decreased by 3%, compared to net revenue of $3.6 billion in 2024. Net revenue decreased as certain end market demand remained mixed."
+     },
+     {
+      "id": "E4",
+      "sub_question_id": "Q3",
+      "chunk_id": "NVDA-2026-1A-035",
+      "label": "NVDA FY2026 \u00b7 Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "ticker": "NVDA",
+      "fiscal_year": 2026,
+      "section": "1A",
+      "quote": "We also face risks related to business trends that may be influenced by climate change concerns. Our business could be negatively impacted by concerns around the high absolute energy requirements of our GPUs, despite their much more energy efficient design and operation relative to alternative computing platforms.\nWe may not be able to realize the potential benefits of business investments or acquisitions, and we may not be able to successfully integrate acquired companies, which could hurt our ability to grow our business, develop new products or sell our products.",
+      "passage": "We also face risks related to business trends that may be influenced by climate change concerns. Our business could be negatively impacted by concerns around the high absolute energy requirements of our GPUs, despite their much more energy efficient design and operation relative to alternative computing platforms.\nWe may not be able to realize the potential benefits of business investments or acquisitions, and we may not be able to successfully integrate acquired companies, which could hurt our ability to grow our business, develop new products or sell our products."
+     },
+     {
+      "id": "E5",
+      "sub_question_id": "Q3",
+      "chunk_id": "NVDA-2026-1A-012",
+      "label": "NVDA FY2026 \u00b7 Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "ticker": "NVDA",
+      "fiscal_year": 2026,
+      "section": "1A",
+      "quote": "We are increasing our U.S.-based manufacturing and investing in specialized equipment and processes to support domestic production. We may experience delays or difficulties in scaling production as planned. Our ability to increase manufacturing capabilities will depend on the domestic manufacturing ecosystem's capacity to ramp production supply to the required volume timely. Delays or shortfalls could impact our ability to meet demand.",
+      "passage": "We are increasing our U.S.-based manufacturing and investing in specialized equipment and processes to support domestic production. We may experience delays or difficulties in scaling production as planned. Our ability to increase manufacturing capabilities will depend on the domestic manufacturing ecosystem's capacity to ramp production supply to the required volume timely. Delays or shortfalls could impact our ability to meet demand."
+     },
+     {
+      "id": "E6",
+      "sub_question_id": "Q3",
+      "chunk_id": "NVDA-2026-1A-022",
+      "label": "NVDA FY2026 \u00b7 Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "ticker": "NVDA",
+      "fiscal_year": 2026,
+      "section": "1A",
+      "quote": "Adverse developments affecting financial institutions, such as bank failures or instability, or concerns or speculation about similar events or risks, could lead to market-wide liquidity problems and other disruptions, which could impact our customers\u2019 ability to fulfill their payment obligations to us, our vendors\u2019 ability to fulfill their contractual obligations to us, or our ability to fulfill our own obligations.\nAdditionally, we maintain a portfolio of liquid investments for cash management purposes, including various holdings, types, and maturities. These investments are subject to general credit, liquidity, market and interest rate risks, which may be exacerbated by market downturns or events that affect global financial markets, as described above. A majority of our investment portfolio comprises USG securities. A decline in global financial markets for long periods or a downgrade of the USG credit rating due to an actual or threatened default on government debt could result in higher interest rates, a decline in the value of the U.S. dollar, reduced market liquidity or other adverse conditions. These factors could cause an unrealized or realized loss position in our investments or require us to record impairment charges.\nInternational sales and operations are a significant part of our business, which exposes us to risks that could harm our business.",
+      "passage": "Adverse developments affecting financial institutions, such as bank failures or instability, or concerns or speculation about similar events or risks, could lead to market-wide liquidity problems and other disruptions, which could impact our customers\u2019 ability to fulfill their payment obligations to us, our vendors\u2019 ability to fulfill their contractual obligations to us, or our ability to fulfill our own obligations.\nAdditionally, we maintain a portfolio of liquid investments for cash management purposes, including various holdings, types, and maturities. These investments are subject to general credit, liquidity, market and interest rate risks, which may be exacerbated by market downturns or events that affect global financial markets, as described above. A majority of our investment portfolio comprises USG securities. A decline in global financial markets for long periods or a downgrade of the USG credit rating due to an actual or threatened default on government debt could result in higher interest rates, a decline in the value of the U.S. dollar, reduced market liquidity or other adverse conditions. These factors could cause an unrealized or realized loss position in our investments or require us to record impairment charges.\nInternational sales and operations are a significant part of our business, which exposes us to risks that could harm our business."
+     },
+     {
+      "id": "E7",
+      "sub_question_id": "Q3",
+      "chunk_id": "NVDA-2026-1A-042",
+      "label": "NVDA FY2026 \u00b7 Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "ticker": "NVDA",
+      "fiscal_year": 2026,
+      "section": "1A",
+      "quote": "Commercial arrangements expose us to counterparty risks.\nWe have entered and may in the future enter into commercial arrangements, including long-term capacity purchase obligations and financial guarantees, and have been asked to offer financing arrangements to support our customers\u2019 and partners\u2019 buildout of datacenter infrastructure. We have not entered into any financing arrangements. Commercial arrangements expose us to counterparty risk, including customers' or partners' inability to fulfill their financial commitments and secure necessary financing or infrastructure, the occurrence of significant project delays, and counterparty financial distress or insolvency, all of which may negatively impact our business, financial condition, or results of operations. Financing arrangements, if undertaken, may in some circumstances result in lower upfront cash flows associated with extended payment terms or payment terms made over a multi-year term and may increase credit risk.\nIf we are unable to attract, retain and motivate our executives and key employees, our business may be harmed.",
+      "passage": "Commercial arrangements expose us to counterparty risks.\nWe have entered and may in the future enter into commercial arrangements, including long-term capacity purchase obligations and financial guarantees, and have been asked to offer financing arrangements to support our customers\u2019 and partners\u2019 buildout of datacenter infrastructure. We have not entered into any financing arrangements. Commercial arrangements expose us to counterparty risk, including customers' or partners' inability to fulfill their financial commitments and secure necessary financing or infrastructure, the occurrence of significant project delays, and counterparty financial distress or insolvency, all of which may negatively impact our business, financial condition, or results of operations. Financing arrangements, if undertaken, may in some circumstances result in lower upfront cash flows associated with extended payment terms or payment terms made over a multi-year term and may increase credit risk.\nIf we are unable to attract, retain and motivate our executives and key employees, our business may be harmed."
+     },
+     {
+      "id": "E8",
+      "sub_question_id": "Q4",
+      "chunk_id": "AMD-2025-1A-000",
+      "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "ticker": "AMD",
+      "fiscal_year": 2025,
+      "section": "1A",
+      "quote": "The following is a summary of the principal risks that could adversely affect our business, financial condition and results of operations.\nEconomic and Strategic Risks\n\u2022The markets in which our products are sold are highly competitive and rapidly evolving.\n\u2022The semiconductor industry is highly cyclical and has experienced severe downturns.\n\u2022The demand for our products depends in part on the market conditions in the industries into which they are sold.\n\u2022The success of our business depends on our ability to introduce products on a timely basis with features and performance levels that provide value to our customers while supporting significant industry transitions.\n\u2022The loss of a significant customer may have a material adverse effect on us.\n\u2022Economic and market uncertainty may adversely impact our business and operating results.\n\u2022Our operating results are subject to quarterly and seasonal sales patterns.\n\u2022If we cannot adequately protect our technology or other intellectual property through patents, copyrights, trade secrets, trademarks and other measures, we may lose a competitive advantage and incur significant expenses.\n\u2022Unfavorable currency exchange rate fluctuations could adversely affect us.\nOperational and Technology Risks",
+      "passage": "The risks and uncertainties described below are not the only ones we face. If any of the following risks actually occurs, our business, financial condition or results of operations could be materially adversely affected. In addition, you should consider the interrelationship and compounding effects of two or more risks occurring simultaneously.\nRisk Factors Summary\nThe following is a summary of the principal risks that could adversely affect our business, financial condition and results of operations.\nEconomic and Strategic Risks\n\u2022The markets in which our products are sold are highly competitive and rapidly evolving.\n\u2022The semiconductor industry is highly cyclical and has experienced severe downturns.\n\u2022The demand for our products depends in part on the market conditions in the industries into which they are sold.\n\u2022The success of our business depends on our ability to introduce products on a timely basis with features and performance levels that provide value to our customers while supporting significant industry transitions.\n\u2022The loss of a significant customer may have a material adverse effect on us.\n\u2022Economic and market uncertainty may adversely impact our business and operating results.\n\u2022Our operating results are subject to quarterly and seasonal sales patterns.\n\u2022If we cannot adequately protect our technology or other intellectual property through patents, copyrights, trade secrets, trademarks and other measures, we may lose a competitive advantage and incur significant expenses.\n\u2022Unfavorable currency exchange rate fluctuations could adversely affect us.\nOperational and Technology Risks"
+     },
+     {
+      "id": "E9",
+      "sub_question_id": "Q4",
+      "chunk_id": "AMD-2025-1A-033",
+      "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "ticker": "AMD",
+      "fiscal_year": 2025,
+      "section": "1A",
+      "quote": "Cyberattacks have and may come into our IT Systems through the compromise of users\u2019 access credentials or those of third-party IT systems or untrusted assets. Users\u2019 access credentials can be compromised by phishing, vishing, smishing, multi-factor authentication (MFA) prompt bombing, hacking, or other social engineering, cybersecurity, theft activities, or unintentional disclosure due to a human error.",
+      "passage": "Cyberattacks have and may come into our IT Systems through the compromise of users\u2019 access credentials or those of third-party IT systems or untrusted assets. Users\u2019 access credentials can be compromised by phishing, vishing, smishing, multi-factor authentication (MFA) prompt bombing, hacking, or other social engineering, cybersecurity, theft activities, or unintentional disclosure due to a human error."
+     },
+     {
+      "id": "E10",
+      "sub_question_id": "Q4",
+      "chunk_id": "AMD-2025-1A-077",
+      "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "ticker": "AMD",
+      "fiscal_year": 2025,
+      "section": "1A",
+      "quote": "Evolving expectations from governments, investors, customers and other stakeholders regarding corporate responsibility matters could result in additional costs, harm to our reputation and a loss of customers.",
+      "passage": "Evolving expectations from governments, investors, customers and other stakeholders regarding corporate responsibility matters could result in additional costs, harm to our reputation and a loss of customers."
+     },
+     {
+      "id": "E11",
+      "sub_question_id": "Q4",
+      "chunk_id": "AMD-2025-1A-003",
+      "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "ticker": "AMD",
+      "fiscal_year": 2025,
+      "section": "1A",
+      "quote": "\u2022The agreements governing our notes, our guarantee of Xilinx\u2019s notes and the Revolving Credit Agreement.\n\u2022We may be required to satisfy financial obligations under guarantees and other commercial commitments.\nMerger, Acquisition, Divestiture, and Integration Risks\n\u2022Acquisitions, joint ventures, and/or investments, and the failure to integrate acquired businesses may fail to materialize their anticipated benefits and could disrupt our business.\n\u2022Any impairment of our tangible, definite-lived intangible or indefinite-lived intangible assets, including goodwill, may adversely impact our financial position and results of operations.\nGeneral Risks\n\u2022Our worldwide operations are subject to political, legal and economic risks and natural disasters.\n\u2022We may incur future impairments of our technology license purchases.\n\u2022Our inability to continue to attract and retain key employees may hinder our business.\n\u2022Our stock price is subject to volatility.",
+      "passage": "\u2022The agreements governing our notes, our guarantee of Xilinx\u2019s notes and the Revolving Credit Agreement.\n\u2022We may be required to satisfy financial obligations under guarantees and other commercial commitments.\nMerger, Acquisition, Divestiture, and Integration Risks\n\u2022Acquisitions, joint ventures, and/or investments, and the failure to integrate acquired businesses may fail to materialize their anticipated benefits and could disrupt our business.\n\u2022Any impairment of our tangible, definite-lived intangible or indefinite-lived intangible assets, including goodwill, may adversely impact our financial position and results of operations.\nGeneral Risks\n\u2022Our worldwide operations are subject to political, legal and economic risks and natural disasters.\n\u2022We may incur future impairments of our technology license purchases.\n\u2022Our inability to continue to attract and retain key employees may hinder our business.\n\u2022Our stock price is subject to volatility.\nFor a more complete discussion of the material risks facing our business, see below.\nEconomic and Strategic Risks\nThe markets in which our products are sold are highly competitive and rapidly evolving."
+     },
+     {
+      "id": "E12",
+      "sub_question_id": "Q4",
+      "chunk_id": "AMD-2025-1A-091",
+      "label": "AMD FY2025 \u00b7 Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+      "ticker": "AMD",
+      "fiscal_year": 2025,
+      "section": "1A",
+      "quote": "General Risks\nOur worldwide operations are subject to political, legal and economic risks and natural disasters, which could have a material adverse effect on us.\nWe maintain operations around the world, including in the United States, Canada, Europe, Australia, Latin America and Asia. We rely on third-party wafer foundries in the United States, Europe and Asia. Nearly all product assembly and final testing of our products is performed at third-party operated manufacturing facilities, in China, Malaysia and Taiwan. Our shipping services are provided by third-party subcontractors. We also have international sales operations. International sales, as a percent of net revenue, were 67% for the year ended December 27, 2025. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future.",
+      "passage": "General Risks\nOur worldwide operations are subject to political, legal and economic risks and natural disasters, which could have a material adverse effect on us.\nWe maintain operations around the world, including in the United States, Canada, Europe, Australia, Latin America and Asia. We rely on third-party wafer foundries in the United States, Europe and Asia. Nearly all product assembly and final testing of our products is performed at third-party operated manufacturing facilities, in China, Malaysia and Taiwan. Our shipping services are provided by third-party subcontractors. We also have international sales operations. International sales, as a percent of net revenue, were 67% for the year ended December 27, 2025. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future."
+     }
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "NVIDIA\u2019s data center revenue grew 68% in its most recent fiscal year, significantly outpacing AMD\u2019s 32% growth in the same segment [E1, E2, E3].",
+      "citations": [
+       "E1",
+       "E2",
+       "E3"
+      ]
+     },
+     {
+      "id": 2,
+      "text": "Both companies highlight a range of risks, including competitive markets, supply chain dependencies, and international operations, but NVIDIA emphasizes risks related to manufacturing scale-up, financial market instability, and energy concerns, while AMD focuses on industry cyclicality, customer concentration, cybersecurity, and integration of acquisitions [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12].",
+      "citations": [
+       "E1",
+       "E2",
+       "E3",
+       "E4",
+       "E5",
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "E10",
+       "E11",
+       "E12"
+      ]
+     },
+     {
+      "id": 3,
+      "text": "NVIDIA reported that its data center revenue for fiscal year 2026 was up 68% from the previous year [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 4,
+      "text": "AMD\u2019s data center net revenue increased by 32% in 2025, rising from $12.6 billion in 2024 to $16.6 billion in 2025 [E2, E3].",
+      "citations": [
+       "E2",
+       "E3"
+      ]
+     },
+     {
+      "id": 5,
+      "text": "NVIDIA lists several principal risks [E4, E5, E6, E7]:",
+      "citations": [
+       "E4",
+       "E5",
+       "E6",
+       "E7"
+      ]
+     },
+     {
+      "id": 6,
+      "text": "Risks related to climate change concerns, particularly the high energy requirements of GPUs [E4].",
+      "citations": [
+       "E4"
+      ]
+     },
+     {
+      "id": 7,
+      "text": "Potential failure to realize benefits from business investments or acquisitions, and challenges in integrating acquired companies [E4].",
+      "citations": [
+       "E4"
+      ]
+     },
+     {
+      "id": 8,
+      "text": "Delays or difficulties in scaling U.S.-based manufacturing and reliance on the domestic manufacturing ecosystem [E5].",
+      "citations": [
+       "E5"
+      ]
+     },
+     {
+      "id": 9,
+      "text": "Exposure to financial market instability, including risks from bank failures, liquidity problems, and fluctuations in the value of investments, especially those tied to U.S. government securities [E6].",
+      "citations": [
+       "E6"
+      ]
+     },
+     {
+      "id": 10,
+      "text": "Risks associated with international sales and operations [E6].",
+      "citations": [
+       "E6"
+      ]
+     },
+     {
+      "id": 11,
+      "text": "Counterparty risks from commercial arrangements, including long-term capacity purchase obligations and potential customer or partner financial distress [E7].",
+      "citations": [
+       "E7"
+      ]
+     },
+     {
+      "id": 12,
+      "text": "Challenges in attracting and retaining key employees [E7].",
+      "citations": [
+       "E7"
+      ]
+     },
+     {
+      "id": 13,
+      "text": "AMD\u2019s principal risks include [E8, E9, E10, E11, E12]:",
+      "citations": [
+       "E8",
+       "E9",
+       "E10",
+       "E11",
+       "E12"
+      ]
+     },
+     {
+      "id": 14,
+      "text": "Highly competitive and rapidly evolving markets, and the cyclical nature of the semiconductor industry [E8].",
+      "citations": [
+       "E8"
+      ]
+     },
+     {
+      "id": 15,
+      "text": "Dependence on market conditions in industries where its products are sold, and the need to introduce competitive products on time [E8].",
+      "citations": [
+       "E8"
+      ]
+     },
+     {
+      "id": 16,
+      "text": "Customer concentration risk, where the loss of a significant customer could materially affect the company [E8].",
+      "citations": [
+       "E8"
+      ]
+     },
+     {
+      "id": 17,
+      "text": "Economic and market uncertainty, as well as unfavorable currency exchange rate fluctuations [E8].",
+      "citations": [
+       "E8"
+      ]
+     },
+     {
+      "id": 18,
+      "text": "Cybersecurity threats, including credential compromise and social engineering attacks [E9].",
+      "citations": [
+       "E9"
+      ]
+     },
+     {
+      "id": 19,
+      "text": "Evolving expectations regarding corporate responsibility, which could increase costs or harm reputation [E10].",
+      "citations": [
+       "E10"
+      ]
+     },
+     {
+      "id": 20,
+      "text": "Risks related to financial obligations, integration of acquisitions, and potential asset impairments [E11].",
+      "citations": [
+       "E11"
+      ]
+     },
+     {
+      "id": 21,
+      "text": "Exposure to political, legal, and economic risks, natural disasters, and reliance on third-party manufacturing and international sales [E12].",
+      "citations": [
+       "E12"
+      ]
+     },
+     {
+      "id": 22,
+      "text": "Risks in attracting and retaining key employees, and stock price volatility [E11].",
+      "citations": [
+       "E11"
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "claim_id": 1,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 2
+     },
+     {
+      "claim_id": 2,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 3,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 1
+     },
+     {
+      "claim_id": 4,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 3
+     },
+     {
+      "claim_id": 5,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 6,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 7,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 8,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 9,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 10,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 11,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 12,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 13,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 14,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 15,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 16,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 17,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 18,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 19,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 20,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 21,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 22,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     }
+    ],
+    "supported_claims": 22,
+    "total_claims": 22,
+    "revise_count": 1,
+    "costs": {
+     "plan": {
+      "calls": 1,
+      "input_tokens": 552,
+      "output_tokens": 200,
+      "usd": 0.002704
+     },
+     "research": {
+      "calls": 4,
+      "input_tokens": 7995,
+      "output_tokens": 2253,
+      "usd": 0.006802800000000001
+     },
+     "write": {
+      "calls": 1,
+      "input_tokens": 1861,
+      "output_tokens": 564,
+      "usd": 0.008234
+     },
+     "verify": {
+      "calls": 2,
+      "input_tokens": 17822,
+      "output_tokens": 1797,
+      "usd": 0.010004
+     },
+     "revise": {
+      "calls": 1,
+      "input_tokens": 2317,
+      "output_tokens": 600,
+      "usd": 0.009434
+     }
+    },
+    "total_cost_usd": 0.037179,
+    "stopped_reason": null
+   },
+   "t_ms": 37246
+  }
+ ]
+}

@@ -79,7 +79,7 @@ The research loop's three rounds work like this. Round 1 uses the planner's filt
 | Cost and latency control | Small vs large model per node, token and USD cost per node, cost cap, loop caps: [`app/llm/`](backend/app/llm/), `after_verify` in `nodes.py` |
 | Reliability | SQLite checkpointer, so a failed run resumes from its last finished step (`POST /api/research/{id}/resume`): [`app/api/runs.py`](backend/app/api/runs.py) |
 | Evals | 10 hand-checkable questions plus 10 retrieval spot checks, with runners: [`backend/eval/`](backend/eval/), [`scripts/run_eval.py`](backend/scripts/run_eval.py) |
-| Testing | 52 offline pytest tests that use a scripted fake LLM and a fake retriever, plus CI: [`backend/tests/`](backend/tests/), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| Testing | 56 offline pytest tests that use a scripted fake LLM and a fake retriever, plus CI: [`backend/tests/`](backend/tests/), [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | Full-stack streaming | Typed progress events over SSE, consumed by a React reducer: [`events.py`](backend/app/agent/events.py), [`frontend/lib/progress.ts`](frontend/lib/progress.ts) |
 
 ---
@@ -129,14 +129,33 @@ The verifier's own support rate is the system grading itself. `run_eval` therefo
 
 ### Results
 
-**TODO: not run yet** (this needs an OpenAI key and the built index). The expected answers in `questions.jsonl` are still `TODO` and have to be filled in by hand from the filings first.
+Measured on 2026-11-24 over the default corpus (NVDA, AMD, INTC, MSFT and AAPL, the two newest 10-Ks each: 2,486 chunks). Models: `gpt-4.1` for plan, write and revise, `gpt-4.1-mini` for research and verify, and `text-embedding-3-small` at 512 dimensions. Each run asked every question once.
 
-| Metric | Result |
+> **Caveat:** the expected answers (`must_include`) in `eval/questions.jsonl` were **drafted by Claude from the filing text** (each entry names its source chunk). They are marked "needs human review" and still await the author's check against the filings.
+
+| Run | Code state | Answer accuracy | Citation support (verifier's own judgement) | Cost (10 questions) |
+|---|---|---|---|---|
+| 1 | first version | 8/10 (wrong: t2, u1) | 60/72 = 83% | $0.139 |
+| 2 | verifier explains before deciding; bold/plain title lines no longer counted as claims; writer told to stay on the question | 8/10 (wrong: f3, u1) | 53/54 = 98% | $0.133 |
+| 3 | planner names a period (`latest` / `previous` / `specific`) and code turns it into an indexed year; writer and reviser told that each sentence needs its own citation | **9/10** (wrong: u1) | 53/55 = 96% | $0.121 |
+
+How to read the runs:
+
+- **Run 1 to run 2:** 10 of the 12 unsupported claims in run 1 were title lines such as "**Summary**" that were parsed as uncited claims. That parsing was fixed, so the claim totals of runs 1 and 2 are not directly comparable.
+- **Run 2:** f3 failed because the planner chose Apple's FY2025 filing for "most recent fiscal year" when FY2026 was indexed. Run 3 fixes this by letting code resolve "latest".
+- **u1 fails in every run** ("Apple's stock price on the day it filed its 10-K"). In run 3 the report cited the 10-K's *stock performance graph* ($238 for a $100 investment) as a "stock price", and a 2024 exhibit date as the filing date. Both claims passed verification: the numbers really are in the cited text, and the small-model judge missed that the table means something else. Verification is only as good as its reading of the table's semantics. This is the main known failure mode.
+
+**Manual citation check (run 3):** Claude read all 55 claims against their cited text and judged **49/55** supported. The 6 it rejected:
+- the four u1 claims described above
+- one "no further breakdowns" sentence (f3) that the passage contradicts
+- one sentence fragment ("Intel's reportable operating segments are:")
+
+This check is also still pending the author's own review.
+
+| Other metric | Result |
 |---|---|
-| Answer accuracy | TODO / 10 |
-| Claims with a supporting citation (manual check) | TODO |
-| Retrieval hit@5 | TODO / 10 |
-| Average cost per question | TODO |
+| Retrieval spot checks, hit@5 (expected company and section in the top 5) | 10/10 (each query is filtered by company and latest year) |
+| Average cost per question (run 3) | ≈ $0.012 |
 
 ---
 
@@ -151,7 +170,7 @@ Offline mode uses a fake keyword-heuristic LLM and an in-memory index built from
 ```bash
 cd backend
 uv sync
-uv run pytest                                  # 52 pass, 2 live tests skip without a key
+uv run pytest                                  # 56 offline tests; real-API tests are opt-in: -m llm
 uv run uvicorn app.main:app --port 8001        # APP_MODE defaults to offline
 
 # second terminal
@@ -178,23 +197,30 @@ uv run uvicorn app.main:app --port 8001
 `build_index` is the one command that (re)builds the index.
 
 - **Download:** it fetches the latest `CORPUS_YEARS` (default 2) 10-Ks for each company in `CORPUS_TICKERS` (default NVDA, AMD, INTC, MSFT, AAPL) through SEC EDGAR's JSON APIs, with throttled requests. Raw HTML is cached in `backend/data/raw/` (git-ignored), so later rebuilds only re-embed. Use `--skip-download` to rebuild from the cache.
-- **Size (estimate):** expect a few thousand chunks and an index of roughly 15–35 MB with 512-dimension embeddings. The build log prints the actual numbers. That is small enough to commit for deployment (under GitHub's 100 MB file limit).
-- **Embedding cost (estimate):** a few cents with `text-embedding-3-small`.
+- **Size:** the default corpus (10 filings) produced 2,486 chunks and a 12.5 MB `backend/data/index.sqlite`, which is committed so a deploy needs no build step.
+- **Embedding cost:** a few cents with `text-embedding-3-small`.
+- **macOS TLS error:** if Python requests fail with "certificate is not standards compliant" (the OpenAI SDK's HTTP client uses the macOS trust store), point it at certifi's bundle: `export SSL_CERT_FILE=$(uv run python -m certifi)`.
 
 ### 3. Evals and replays
 
 ```bash
-uv run python -m scripts.run_eval                 # after filling must_include in eval/questions.jsonl
+uv run python -m scripts.run_eval                 # ~$0.12 for the 10 questions
 uv run python -m scripts.record_replay "Compare NVIDIA's and AMD's data-center revenue growth ..."
 ```
 
-`record_replay` saves `frontend/public/replays/<slug>.json` and updates `index.json`. Real runs are labelled "recorded real run" in the UI. The single replay currently shipped (`synthetic-acme-vs-globex`) was produced with `--offline`, and is labelled as a synthetic demo over fictional data.
+`record_replay` saves `frontend/public/replays/<slug>.json` and updates `index.json`. The four replays shipped were recorded from real runs on 2026-11-24 and are labelled "recorded real run" in the UI:
+- the NVIDIA vs AMD data-center comparison
+- NVIDIA's total revenue
+- Microsoft's Intelligent Cloud trend
+- an unanswerable question about Intel acquiring NVIDIA
+
+The last one shows a partial result: 6/9 claims verified, because sentences such as "does not mention" were not recognised as no-information statements and were therefore flagged as uncited. `--offline` records a synthetic replay over the fictional fixtures, and the UI labels it as such.
 
 ---
 
 ## Deploy
 
-The two parts deploy separately. You need to commit `backend/data/index.sqlite` before deploying the backend.
+The two parts deploy separately. The prebuilt index (`backend/data/index.sqlite`) is committed, so the backend needs no build step for data.
 
 - **Frontend: Vercel**
   - Import the repo and set the root directory to `frontend`.
@@ -241,7 +267,9 @@ render.yaml            backend deploy (Render)
 - **Offline mode is not an LLM:** its "reports" are quotes stitched together. It exists to test and demo the pipeline without keys.
 - **Event log is in memory:** if the server restarts, past events are gone. The run's state survives in the checkpointer and can be resumed.
 - **Single process:** the run manager and rate limiter live in memory. More instances would need a shared queue and store (for example Redis), and real multi-user auth would replace the shared access code.
-- **Parser heuristics:** the parser finds Item headings with a regex and keeps the longest body per item to skip the table of contents. Unusual filings may need special cases.
+- **Parser heuristics:** the parser finds Item headings with a regex, merges running page headers ("Item 1A" at the top of every page, as in Microsoft's 10-K), and keeps the longest body per item to skip the table of contents. Intel's 10-K has no Item headings (it is organised by topic), so a title-based fallback is used for it. That fallback maps the main sections, but it mislabels some content (Intel's glossary of key terms lands under Item 3).
+- **Verification misreads table semantics:** see u1 above. A number can appear in the cited table yet mean something else.
+- **No-information phrasing:** a fixed regex recognises sentences that only say information is missing. Phrasings it does not know ("does not mention") are flagged as uncited claims.
 
 ## Credits
 

@@ -1,0 +1,830 @@
+{
+ "slug": "intel-acquire-nvidia-unanswerable",
+ "kind": "recorded",
+ "question": "What does Intel's 10-K say about its plan to acquire NVIDIA?",
+ "recorded_at": "2026-11-25T00:52:40+00:00",
+ "models": {
+  "small": "gpt-4.1-mini",
+  "large": "gpt-4.1",
+  "embedding": "text-embedding-3-small"
+ },
+ "events": [
+  {
+   "type": "run_started",
+   "question": "What does Intel's 10-K say about its plan to acquire NVIDIA?",
+   "t_ms": 0
+  },
+  {
+   "type": "plan_created",
+   "sub_questions": [
+    {
+     "id": "Q1",
+     "question": "Does Intel's latest 10-K mention any plans to acquire NVIDIA?",
+     "company": "INTC",
+     "fiscal_year": 2025,
+     "section": "1",
+     "search_query": "acquisition of NVIDIA"
+    },
+    {
+     "id": "Q2",
+     "question": "Does Intel's latest 10-K discuss any business combinations or acquisition strategies involving NVIDIA?",
+     "company": "INTC",
+     "fiscal_year": 2025,
+     "section": "7",
+     "search_query": "business combination acquisition NVIDIA"
+    }
+   ],
+   "t_ms": 1093
+  },
+  {
+   "type": "cost_update",
+   "node": "plan",
+   "usd": 0.001862,
+   "input_tokens": 543,
+   "output_tokens": 97,
+   "t_ms": 1093
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "query": "acquisition of NVIDIA",
+   "filters": {
+    "company": "INTC",
+    "year": 2025,
+    "section": "1"
+   },
+   "t_ms": 1094
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q2",
+   "round": 1,
+   "query": "business combination acquisition NVIDIA",
+   "filters": {
+    "company": "INTC",
+    "year": 2025,
+    "section": "7"
+   },
+   "t_ms": 1094
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "sufficient": false,
+   "items": [],
+   "t_ms": 2317
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0008860000000000002,
+   "input_tokens": 2143,
+   "output_tokens": 18,
+   "t_ms": 2317
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q1",
+   "round": 2,
+   "query": "Intel acquisition plans NVIDIA",
+   "filters": {
+    "company": "INTC",
+    "year": 2025,
+    "section": "1"
+   },
+   "t_ms": 2319
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q2",
+   "round": 1,
+   "sufficient": false,
+   "items": [
+    {
+     "label": "INTC FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+     "quote": "on September 15, 2025, we entered into an agreement with NVIDIA to issue and sell to NVIDIA 215 million shares of our common stock at $23.28 per share for an aggregate cash purchase price of $5.0 billion. The issuance and sale of the shares was completed on December 26, 2025."
+    },
+    {
+     "label": "INTC FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+     "quote": "In January 2026, Mobileye entered into a definitive agreement to acquire Mentee Robotics for an aggregate purchase price of approximately $900 million, subject to customary adjustments and closing conditions. Refer to \"Note 10: Acquisitions and Divestitures\" within Notes to Consolidated Financial Statements for additional details."
+    }
+   ],
+   "t_ms": 3175
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0010652,
+   "input_tokens": 1999,
+   "output_tokens": 166,
+   "t_ms": 3175
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q2",
+   "round": 2,
+   "query": "business combinations acquisitions NVIDIA",
+   "filters": {
+    "company": "INTC",
+    "year": 2025,
+    "section": "7"
+   },
+   "t_ms": 3176
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q1",
+   "round": 2,
+   "sufficient": false,
+   "items": [],
+   "t_ms": 3205
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0009056000000000001,
+   "input_tokens": 2192,
+   "output_tokens": 18,
+   "t_ms": 3205
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q1",
+   "round": 3,
+   "query": "plans to acquire NVIDIA",
+   "filters": {
+    "company": "INTC",
+    "year": 2025,
+    "section": null
+   },
+   "t_ms": 3207
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q2",
+   "round": 2,
+   "sufficient": false,
+   "items": [
+    {
+     "label": "INTC FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+     "quote": "on September 15, 2025, we entered into an agreement with NVIDIA to issue and sell to NVIDIA 215 million shares of our common stock at $23.28 per share for an aggregate cash purchase price of $5.0 billion. The issuance and sale of the shares was completed on December 26, 2025."
+    }
+   ],
+   "t_ms": 4833
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0009532000000000001,
+   "input_tokens": 1999,
+   "output_tokens": 96,
+   "t_ms": 4833
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q1",
+   "round": 3,
+   "sufficient": false,
+   "items": [
+    {
+     "label": "INTC FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+     "quote": "on September 15, 2025, we entered into an agreement with NVIDIA to issue and sell to NVIDIA 215 million shares of our common stock at $23.28 per share for an aggregate cash purchase price of $5.0 billion. The issuance and sale of the shares was completed on December 26, 2025."
+    }
+   ],
+   "t_ms": 4833
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0010248000000000002,
+   "input_tokens": 2182,
+   "output_tokens": 95,
+   "t_ms": 4833
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q2",
+   "round": 3,
+   "query": "business combinations acquisitions with NVIDIA",
+   "filters": {
+    "company": "INTC",
+    "year": 2025,
+    "section": null
+   },
+   "t_ms": 4834
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q2",
+   "round": 3,
+   "sufficient": false,
+   "items": [],
+   "t_ms": 5789
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0009780000000000001,
+   "input_tokens": 2377,
+   "output_tokens": 17,
+   "t_ms": 5789
+  },
+  {
+   "type": "draft_written",
+   "draft": "Intel's 10-K does not mention any plan to acquire NVIDIA. Instead, it states that Intel entered into an agreement to issue and sell shares of its own common stock to NVIDIA for $5.0 billion, which was completed in December 2025 [E1].\n\n## No Acquisition Plan\n\nThe filings reviewed do not provide any information about Intel planning to acquire NVIDIA. Rather, the evidence shows a transaction in which NVIDIA purchased shares of Intel's common stock [E1].\n\n## Details of the Transaction\n\nOn September 15, 2025, Intel entered into an agreement with NVIDIA to issue and sell 215 million shares of Intel's common stock to NVIDIA at $23.28 per share, for a total cash purchase price of $5.0 billion. This transaction was completed on December 26, 2025 [E1].\n\n## Other Acquisitions\n\nThe filings mention a separate acquisition by Mobileye, an Intel subsidiary, of Mentee Robotics, but this is unrelated to NVIDIA [E2].\n\n## Conclusion\n\nIntel's 10-K does not discuss any plan to acquire NVIDIA. Instead, it describes a completed transaction in which NVIDIA acquired shares of Intel [E1].",
+   "t_ms": 7460
+  },
+  {
+   "type": "cost_update",
+   "node": "write",
+   "usd": 0.0027939999999999996,
+   "input_tokens": 437,
+   "output_tokens": 240,
+   "t_ms": 7460
+  },
+  {
+   "type": "cost_update",
+   "node": "verify",
+   "usd": 0.0009052000000000001,
+   "input_tokens": 1535,
+   "output_tokens": 182,
+   "t_ms": 9519
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 1,
+   "text": "Intel's 10-K does not mention any plan to acquire NVIDIA.",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 0,
+   "t_ms": 9519
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 2,
+   "text": "Instead, it states that Intel entered into an agreement to issue and sell shares of its own common stock to NVIDIA for $5.0 billion, which was completed in December 2025 [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 9519
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 3,
+   "text": "The filings reviewed do not provide any information about Intel planning to acquire NVIDIA.",
+   "citations": [],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 9519
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 4,
+   "text": "Rather, the evidence shows a transaction in which NVIDIA purchased shares of Intel's common stock [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 9519
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 5,
+   "text": "On September 15, 2025, Intel entered into an agreement with NVIDIA to issue and sell 215 million shares of Intel's common stock to NVIDIA at $23.28 per share, for a total cash purchase price of $5.0 billion.",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 0,
+   "t_ms": 9519
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 6,
+   "text": "This transaction was completed on December 26, 2025 [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 9519
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 7,
+   "text": "The filings mention a separate acquisition by Mobileye, an Intel subsidiary, of Mentee Robotics, but this is unrelated to NVIDIA [E2].",
+   "citations": [
+    "E2"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 9519
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 8,
+   "text": "Intel's 10-K does not discuss any plan to acquire NVIDIA.",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 0,
+   "t_ms": 9519
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 9,
+   "text": "Instead, it describes a completed transaction in which NVIDIA acquired shares of Intel [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 9519
+  },
+  {
+   "type": "revised",
+   "revise_count": 1,
+   "draft": "Intel's 10-K does not mention any plan to acquire NVIDIA. Instead, it states that Intel entered into an agreement to issue and sell shares of its own common stock to NVIDIA for $5.0 billion, which was completed in December 2025 [E1].\n\n## No Acquisition Plan\n\nThe filings reviewed do not provide any information about Intel planning to acquire NVIDIA. Rather, the evidence shows a transaction in which NVIDIA purchased shares of Intel's common stock [E1].\n\n## Details of the Transaction\n\nOn September 15, 2025, Intel entered into an agreement with NVIDIA to issue and sell 215 million shares of Intel's common stock to NVIDIA at $23.28 per share, for a total cash purchase price of $5.0 billion. This transaction was completed on December 26, 2025 [E1].\n\n## Other Acquisitions\n\nThe filings mention a separate acquisition by Mobileye, an Intel subsidiary, of Mentee Robotics, but this is unrelated to NVIDIA [E2].\n\n## Conclusion\n\nIntel's 10-K does not discuss any plan to acquire NVIDIA [E1]. Instead, it describes a completed transaction in which NVIDIA acquired shares of Intel [E1].",
+   "fixed_claims": 3,
+   "t_ms": 11170
+  },
+  {
+   "type": "cost_update",
+   "node": "revise",
+   "usd": 0.0031739999999999997,
+   "input_tokens": 615,
+   "output_tokens": 243,
+   "t_ms": 11170
+  },
+  {
+   "type": "cost_update",
+   "node": "verify",
+   "usd": 0.0009052000000000001,
+   "input_tokens": 1535,
+   "output_tokens": 182,
+   "t_ms": 13212
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 1,
+   "text": "Intel's 10-K does not mention any plan to acquire NVIDIA.",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 1,
+   "t_ms": 13212
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 2,
+   "text": "Instead, it states that Intel entered into an agreement to issue and sell shares of its own common stock to NVIDIA for $5.0 billion, which was completed in December 2025 [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 13212
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 3,
+   "text": "The filings reviewed do not provide any information about Intel planning to acquire NVIDIA.",
+   "citations": [],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 13212
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 4,
+   "text": "Rather, the evidence shows a transaction in which NVIDIA purchased shares of Intel's common stock [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 13212
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 5,
+   "text": "On September 15, 2025, Intel entered into an agreement with NVIDIA to issue and sell 215 million shares of Intel's common stock to NVIDIA at $23.28 per share, for a total cash purchase price of $5.0 billion.",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 1,
+   "t_ms": 13212
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 6,
+   "text": "This transaction was completed on December 26, 2025 [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 13212
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 7,
+   "text": "The filings mention a separate acquisition by Mobileye, an Intel subsidiary, of Mentee Robotics, but this is unrelated to NVIDIA [E2].",
+   "citations": [
+    "E2"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 13212
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 8,
+   "text": "Intel's 10-K does not discuss any plan to acquire NVIDIA [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": false,
+   "reasons": [
+    "number not in cited text: 10"
+   ],
+   "revision": 1,
+   "t_ms": 13212
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 9,
+   "text": "Instead, it describes a completed transaction in which NVIDIA acquired shares of Intel [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 13212
+  },
+  {
+   "type": "revised",
+   "revise_count": 2,
+   "draft": "Intel's 10-K does not mention any plan to acquire NVIDIA. Instead, it states that Intel entered into an agreement to issue and sell shares of its own common stock to NVIDIA for $5.0 billion, which was completed in December 2025 [E1].\n\n## No Acquisition Plan\n\nThe filings reviewed do not provide any information about Intel planning to acquire NVIDIA. Rather, the evidence shows a transaction in which NVIDIA purchased shares of Intel's common stock [E1].\n\n## Details of the Transaction\n\nOn September 15, 2025, Intel entered into an agreement with NVIDIA to issue and sell 215 million shares of Intel's common stock to NVIDIA at $23.28 per share, for a total cash purchase price of $5.0 billion. This transaction was completed on December 26, 2025 [E1].\n\n## Other Acquisitions\n\nThe filings mention a separate acquisition by Mobileye, an Intel subsidiary, of Mentee Robotics, but this is unrelated to NVIDIA [E2].\n\n## Conclusion\n\nIntel's filings do not discuss any plan to acquire NVIDIA. Instead, they describe a completed transaction in which NVIDIA acquired shares of Intel [E1].",
+   "fixed_claims": 3,
+   "t_ms": 14704
+  },
+  {
+   "type": "cost_update",
+   "node": "revise",
+   "usd": 0.0031579999999999998,
+   "input_tokens": 627,
+   "output_tokens": 238,
+   "t_ms": 14704
+  },
+  {
+   "type": "cost_update",
+   "node": "verify",
+   "usd": 0.0009052000000000001,
+   "input_tokens": 1535,
+   "output_tokens": 182,
+   "t_ms": 16582
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 1,
+   "text": "Intel's 10-K does not mention any plan to acquire NVIDIA.",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 2,
+   "t_ms": 16582
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 2,
+   "text": "Instead, it states that Intel entered into an agreement to issue and sell shares of its own common stock to NVIDIA for $5.0 billion, which was completed in December 2025 [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 2,
+   "t_ms": 16582
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 3,
+   "text": "The filings reviewed do not provide any information about Intel planning to acquire NVIDIA.",
+   "citations": [],
+   "supported": true,
+   "reasons": [],
+   "revision": 2,
+   "t_ms": 16582
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 4,
+   "text": "Rather, the evidence shows a transaction in which NVIDIA purchased shares of Intel's common stock [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 2,
+   "t_ms": 16582
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 5,
+   "text": "On September 15, 2025, Intel entered into an agreement with NVIDIA to issue and sell 215 million shares of Intel's common stock to NVIDIA at $23.28 per share, for a total cash purchase price of $5.0 billion.",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 2,
+   "t_ms": 16582
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 6,
+   "text": "This transaction was completed on December 26, 2025 [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 2,
+   "t_ms": 16582
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 7,
+   "text": "The filings mention a separate acquisition by Mobileye, an Intel subsidiary, of Mentee Robotics, but this is unrelated to NVIDIA [E2].",
+   "citations": [
+    "E2"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 2,
+   "t_ms": 16582
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 8,
+   "text": "Intel's filings do not discuss any plan to acquire NVIDIA.",
+   "citations": [],
+   "supported": false,
+   "reasons": [
+    "no citation"
+   ],
+   "revision": 2,
+   "t_ms": 16582
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 9,
+   "text": "Instead, they describe a completed transaction in which NVIDIA acquired shares of Intel [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 2,
+   "t_ms": 16582
+  },
+  {
+   "type": "report_done",
+   "report": {
+    "question": "What does Intel's 10-K say about its plan to acquire NVIDIA?",
+    "report": "Intel's 10-K does not mention any plan to acquire NVIDIA. Instead, it states that Intel entered into an agreement to issue and sell shares of its own common stock to NVIDIA for $5.0 billion, which was completed in December 2025 [E1].\n\n## No Acquisition Plan\n\nThe filings reviewed do not provide any information about Intel planning to acquire NVIDIA. Rather, the evidence shows a transaction in which NVIDIA purchased shares of Intel's common stock [E1].\n\n## Details of the Transaction\n\nOn September 15, 2025, Intel entered into an agreement with NVIDIA to issue and sell 215 million shares of Intel's common stock to NVIDIA at $23.28 per share, for a total cash purchase price of $5.0 billion. This transaction was completed on December 26, 2025 [E1].\n\n## Other Acquisitions\n\nThe filings mention a separate acquisition by Mobileye, an Intel subsidiary, of Mentee Robotics, but this is unrelated to NVIDIA [E2].\n\n## Conclusion\n\nIntel's filings do not discuss any plan to acquire NVIDIA. Instead, they describe a completed transaction in which NVIDIA acquired shares of Intel [E1].",
+    "sub_questions": [
+     {
+      "id": "Q1",
+      "question": "Does Intel's latest 10-K mention any plans to acquire NVIDIA?",
+      "company": "INTC",
+      "fiscal_year": 2025,
+      "section": "1",
+      "search_query": "acquisition of NVIDIA"
+     },
+     {
+      "id": "Q2",
+      "question": "Does Intel's latest 10-K discuss any business combinations or acquisition strategies involving NVIDIA?",
+      "company": "INTC",
+      "fiscal_year": 2025,
+      "section": "7",
+      "search_query": "business combination acquisition NVIDIA"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "sub_question_id": "Q1",
+      "chunk_id": "INTC-2025-7-002",
+      "label": "INTC FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+      "ticker": "INTC",
+      "fiscal_year": 2025,
+      "section": "7",
+      "quote": "on September 15, 2025, we entered into an agreement with NVIDIA to issue and sell to NVIDIA 215 million shares of our common stock at $23.28 per share for an aggregate cash purchase price of $5.0 billion. The issuance and sale of the shares was completed on December 26, 2025.",
+      "passage": "Private Placement Share Sale Agreements\nIn Q3 2025, we entered into two agreements for the issuance and sale of shares of our common stock in private placements to support our strategic investments in advanced manufacturing, AI infrastructure and long-term growth initiatives:\n\u25aaon August 18, 2025, we entered into an agreement with SoftBank Group to issue and sell to SoftBank Group 87 million shares of our common stock at $23.00 per share, representing an aggregate cash purchase price of $2.0 billion. The issuance and sale of the shares was completed on September 26, 2025; and\n\u25aaon September 15, 2025, we entered into an agreement with NVIDIA to issue and sell to NVIDIA 215 million shares of our common stock at $23.28 per share for an aggregate cash purchase price of $5.0 billion. The issuance and sale of the shares was completed on December 26, 2025.\nAltera Divestiture"
+     },
+     {
+      "id": "E2",
+      "sub_question_id": "Q2",
+      "chunk_id": "INTC-2025-7-036",
+      "label": "INTC FY2025 \u00b7 Item 7 Management's Discussion and Analysis",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+      "ticker": "INTC",
+      "fiscal_year": 2025,
+      "section": "7",
+      "quote": "In January 2026, Mobileye entered into a definitive agreement to acquire Mentee Robotics for an aggregate purchase price of approximately $900 million, subject to customary adjustments and closing conditions. Refer to \"Note 10: Acquisitions and Divestitures\" within Notes to Consolidated Financial Statements for additional details.",
+      "passage": "We adjust the cadence of our investments based on the execution of our roadmap and changing business conditions. As of December 27, 2025, we had commitments for capital expenditures of $9.1 billion for 2026 and had $3.7 billion in capital expenditures committed in the long term. As of December 27, 2025, other purchase obligations and commitments in 2026 under our binding commitments for purchases of goods and services were $2.2 billion, with an additional $4.5 billion committed in the long term.\nIn 2025, we recorded a $163 million benefit from the reduction of the previously accrued EC-imposed fine of $401 million recorded in 2023. While the fine remains unpaid on appeal, our obligation is guaranteed by a third party. We funded the guarantee in 2025 by depositing $340 million in legally restricted accounts.\nIn January 2026, Mobileye entered into a definitive agreement to acquire Mentee Robotics for an aggregate purchase price of approximately $900 million, subject to customary adjustments and closing conditions. Refer to \"Note 10: Acquisitions and Divestitures\" within Notes to Consolidated Financial Statements for additional details.\nWe have additional obligations as part of our ordinary course of business, which include the following:\n\u25aarelated to our SCIP arrangements: variable distribution payments that we expect to make to our co-investment partners and liquidated damage provisions that trigger should we fail to meet certain construction milestones or operational metrics;\n\u25aalease obligations which include supply agreements structured as leases; and\n\u25aadebt obligations."
+     }
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "Intel's 10-K does not mention any plan to acquire NVIDIA.",
+      "citations": []
+     },
+     {
+      "id": 2,
+      "text": "Instead, it states that Intel entered into an agreement to issue and sell shares of its own common stock to NVIDIA for $5.0 billion, which was completed in December 2025 [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 3,
+      "text": "The filings reviewed do not provide any information about Intel planning to acquire NVIDIA.",
+      "citations": []
+     },
+     {
+      "id": 4,
+      "text": "Rather, the evidence shows a transaction in which NVIDIA purchased shares of Intel's common stock [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 5,
+      "text": "On September 15, 2025, Intel entered into an agreement with NVIDIA to issue and sell 215 million shares of Intel's common stock to NVIDIA at $23.28 per share, for a total cash purchase price of $5.0 billion.",
+      "citations": []
+     },
+     {
+      "id": 6,
+      "text": "This transaction was completed on December 26, 2025 [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 7,
+      "text": "The filings mention a separate acquisition by Mobileye, an Intel subsidiary, of Mentee Robotics, but this is unrelated to NVIDIA [E2].",
+      "citations": [
+       "E2"
+      ]
+     },
+     {
+      "id": 8,
+      "text": "Intel's filings do not discuss any plan to acquire NVIDIA.",
+      "citations": []
+     },
+     {
+      "id": 9,
+      "text": "Instead, they describe a completed transaction in which NVIDIA acquired shares of Intel [E1].",
+      "citations": [
+       "E1"
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "claim_id": 1,
+      "supported": false,
+      "reasons": [
+       "no citation"
+      ],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 2,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 1
+     },
+     {
+      "claim_id": 3,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 4,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 5,
+      "supported": false,
+      "reasons": [
+       "no citation"
+      ],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 6,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 1
+     },
+     {
+      "claim_id": 7,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 8,
+      "supported": false,
+      "reasons": [
+       "no citation"
+      ],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 9,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     }
+    ],
+    "supported_claims": 6,
+    "total_claims": 9,
+    "revise_count": 2,
+    "costs": {
+     "plan": {
+      "calls": 1,
+      "input_tokens": 543,
+      "output_tokens": 97,
+      "usd": 0.001862
+     },
+     "research": {
+      "calls": 6,
+      "input_tokens": 12892,
+      "output_tokens": 410,
+      "usd": 0.005812800000000001
+     },
+     "write": {
+      "calls": 1,
+      "input_tokens": 437,
+      "output_tokens": 240,
+      "usd": 0.0027939999999999996
+     },
+     "verify": {
+      "calls": 3,
+      "input_tokens": 4605,
+      "output_tokens": 546,
+      "usd": 0.0027156000000000003
+     },
+     "revise": {
+      "calls": 2,
+      "input_tokens": 1242,
+      "output_tokens": 481,
+      "usd": 0.006331999999999999
+     }
+    },
+    "total_cost_usd": 0.019516,
+    "stopped_reason": "revise limit reached"
+   },
+   "t_ms": 16583
+  }
+ ]
+}

@@ -1,8 +1,26 @@
 [
  {
-  "slug": "synthetic-acme-vs-globex",
-  "question": "Compare Acme and Globex revenue growth in 2024",
-  "kind": "synthetic",
-  "recorded_at": "2026-11-25T00:24:54+00:00"
+  "slug": "nvidia-vs-amd-data-center",
+  "question": "Compare NVIDIA's and AMD's data-center revenue growth in their most recent fiscal year and the main risks each one lists.",
+  "kind": "recorded",
+  "recorded_at": "2026-11-25T00:52:07+00:00"
+ },
+ {
+  "slug": "nvidia-revenue",
+  "question": "What was NVIDIA's total revenue in its most recent fiscal year?",
+  "kind": "recorded",
+  "recorded_at": "2026-11-25T00:52:17+00:00"
+ },
+ {
+  "slug": "microsoft-intelligent-cloud-trend",
+  "question": "How did Microsoft's Intelligent Cloud revenue change between its last two fiscal years?",
+  "kind": "recorded",
+  "recorded_at": "2026-11-25T00:52:22+00:00"
+ },
+ {
+  "slug": "intel-acquire-nvidia-unanswerable",
+  "question": "What does Intel's 10-K say about its plan to acquire NVIDIA?",
+  "kind": "recorded",
+  "recorded_at": "2026-11-25T00:52:40+00:00"
  }
 ]

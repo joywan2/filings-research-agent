@@ -1,5 +1,5 @@
 # Render Blueprint for the backend (native Python runtime, no Docker).
-# The prebuilt index (backend/data/index.sqlite) must be committed before deploying.
+# The prebuilt index (backend/data/index.sqlite) ships with the repo.
 services:
   - type: web
     name: filings-research-api

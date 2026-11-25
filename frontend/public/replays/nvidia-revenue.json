@@ -1,0 +1,331 @@
+{
+ "slug": "nvidia-revenue",
+ "kind": "recorded",
+ "question": "What was NVIDIA's total revenue in its most recent fiscal year?",
+ "recorded_at": "2026-11-25T00:52:17+00:00",
+ "models": {
+  "small": "gpt-4.1-mini",
+  "large": "gpt-4.1",
+  "embedding": "text-embedding-3-small"
+ },
+ "events": [
+  {
+   "type": "run_started",
+   "question": "What was NVIDIA's total revenue in its most recent fiscal year?",
+   "t_ms": 0
+  },
+  {
+   "type": "plan_created",
+   "sub_questions": [
+    {
+     "id": "Q1",
+     "question": "What was NVIDIA's total revenue in its most recent fiscal year?",
+     "company": "NVDA",
+     "fiscal_year": 2026,
+     "section": "7",
+     "search_query": "total revenue for the most recent fiscal year"
+    }
+   ],
+   "t_ms": 781
+  },
+  {
+   "type": "cost_update",
+   "node": "plan",
+   "usd": 0.001506,
+   "input_tokens": 541,
+   "output_tokens": 53,
+   "t_ms": 781
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "query": "total revenue for the most recent fiscal year",
+   "filters": {
+    "company": "NVDA",
+    "year": 2026,
+    "section": "7"
+   },
+   "t_ms": 783
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "sufficient": false,
+   "items": [],
+   "t_ms": 1982
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0011252000000000002,
+   "input_tokens": 2625,
+   "output_tokens": 47,
+   "t_ms": 1982
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q1",
+   "round": 2,
+   "query": "total revenue for the most recent fiscal year",
+   "filters": {
+    "company": "NVDA",
+    "year": 2026,
+    "section": "7"
+   },
+   "t_ms": 1983
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q1",
+   "round": 2,
+   "sufficient": true,
+   "items": [
+    {
+     "label": "NVDA FY2026 \u00b7 Item 7 Management's Discussion and Analysis of Financial Condition and Results of Operations",
+     "quote": "Revenue by Reportable Segments\nYear Ended\nJan 25, 2026 | Jan 26, 2025 | $ Change | % Change\n($ in millions)\nCompute & Networking | $193,479 | $116,193 | $77,286 | 67%\nGraphics | 22,459 | 14,304 | 8,155 | 57%\nTotal | $215,938 | $130,497 | $85,441 | 65%"
+    }
+   ],
+   "t_ms": 3835
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0012516000000000003,
+   "input_tokens": 2625,
+   "output_tokens": 126,
+   "t_ms": 3835
+  },
+  {
+   "type": "draft_written",
+   "draft": "NVIDIA's total revenue in its most recent fiscal year was $215,938 million [E1].\n\n## Total Revenue\n\nNVIDIA reported total revenue of $215,938 million for the fiscal year ended January 25, 2026 [E1].\n\n## Additional Details\n\nThe filings reviewed do not provide further breakdowns or context beyond the total revenue figure for the most recent fiscal year [E1].",
+   "t_ms": 4676
+  },
+  {
+   "type": "cost_update",
+   "node": "write",
+   "usd": 0.001434,
+   "input_tokens": 389,
+   "output_tokens": 82,
+   "t_ms": 4676
+  },
+  {
+   "type": "cost_update",
+   "node": "verify",
+   "usd": 0.0010840000000000001,
+   "input_tokens": 2086,
+   "output_tokens": 156,
+   "t_ms": 6304
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 1,
+   "text": "NVIDIA's total revenue in its most recent fiscal year was $215,938 million [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 6304
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 2,
+   "text": "NVIDIA reported total revenue of $215,938 million for the fiscal year ended January 25, 2026 [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 6304
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 3,
+   "text": "The filings reviewed do not provide further breakdowns or context beyond the total revenue figure for the most recent fiscal year [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": false,
+   "reasons": [
+    "not supported: The evidence provides a detailed breakdown of revenue by reportable segments (Compute & Networking and Graphics) and other financial metrics, so it does provide further breakdowns and context beyond the total revenue figure for the most recent fiscal year, contradicting the claim."
+   ],
+   "revision": 0,
+   "t_ms": 6304
+  },
+  {
+   "type": "revised",
+   "revise_count": 1,
+   "draft": "NVIDIA's total revenue in its most recent fiscal year was $215,938 million [E1].\n\n## Total Revenue\n\nNVIDIA reported total revenue of $215,938 million for the fiscal year ended January 25, 2026 [E1].\n\n## Additional Details\n\nThe filings reviewed provide a detailed breakdown of revenue by reportable segments, including Compute & Networking ($193,479 million) and Graphics ($22,459 million), as well as other financial metrics for the most recent fiscal year [E1].",
+   "fixed_claims": 1,
+   "t_ms": 7251
+  },
+  {
+   "type": "cost_update",
+   "node": "revise",
+   "usd": 0.0016179999999999999,
+   "input_tokens": 393,
+   "output_tokens": 104,
+   "t_ms": 7251
+  },
+  {
+   "type": "cost_update",
+   "node": "verify",
+   "usd": 0.0010848000000000001,
+   "input_tokens": 2108,
+   "output_tokens": 151,
+   "t_ms": 8964
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 1,
+   "text": "NVIDIA's total revenue in its most recent fiscal year was $215,938 million [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 8964
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 2,
+   "text": "NVIDIA reported total revenue of $215,938 million for the fiscal year ended January 25, 2026 [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 8964
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 3,
+   "text": "The filings reviewed provide a detailed breakdown of revenue by reportable segments, including Compute & Networking ($193,479 million) and Graphics ($22,459 million), as well as other financial metrics for the most recent fiscal year [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 1,
+   "t_ms": 8964
+  },
+  {
+   "type": "report_done",
+   "report": {
+    "question": "What was NVIDIA's total revenue in its most recent fiscal year?",
+    "report": "NVIDIA's total revenue in its most recent fiscal year was $215,938 million [E1].\n\n## Total Revenue\n\nNVIDIA reported total revenue of $215,938 million for the fiscal year ended January 25, 2026 [E1].\n\n## Additional Details\n\nThe filings reviewed provide a detailed breakdown of revenue by reportable segments, including Compute & Networking ($193,479 million) and Graphics ($22,459 million), as well as other financial metrics for the most recent fiscal year [E1].",
+    "sub_questions": [
+     {
+      "id": "Q1",
+      "question": "What was NVIDIA's total revenue in its most recent fiscal year?",
+      "company": "NVDA",
+      "fiscal_year": 2026,
+      "section": "7",
+      "search_query": "total revenue for the most recent fiscal year"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "sub_question_id": "Q1",
+      "chunk_id": "NVDA-2026-7-012",
+      "label": "NVDA FY2026 \u00b7 Item 7 Management's Discussion and Analysis of Financial Condition and Results of Operations",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "ticker": "NVDA",
+      "fiscal_year": 2026,
+      "section": "7",
+      "quote": "Revenue by Reportable Segments\nYear Ended\nJan 25, 2026 | Jan 26, 2025 | $ Change | % Change\n($ in millions)\nCompute & Networking | $193,479 | $116,193 | $77,286 | 67%\nGraphics | 22,459 | 14,304 | 8,155 | 57%\nTotal | $215,938 | $130,497 | $85,441 | 65%",
+      "passage": "Results of Operations\nA discussion regarding our financial condition and results of operations for fiscal year 2026 compared to fiscal year 2025 is presented below. A discussion regarding our financial condition and results of operations for fiscal year 2025 compared to fiscal year 2024 can be found under Item 7 in our Annual Report on Form 10-K for the fiscal year ended January 26, 2025, filed with the SEC on February 26, 2025, which is available free of charge on the SEC\u2019s website at http://www.sec.gov and at our investor relations website, http://investor.nvidia.com.\nThe following table sets forth, for the periods indicated, certain items in our Consolidated Statements of Income expressed as a percentage of revenue.\nYear Ended\nJan 25, 2026 | Jan 26, 2025\nRevenue | 100.0% | 100.0%\nCost of revenue | 28.9 | 25.0\nGross profit | 71.1 | 75.0\nOperating expenses\nResearch and development | 8.6 | 9.9\nSales, general and administrative | 2.1 | 2.7\nTotal operating expenses | 10.7 | 12.6\nOperating income | 60.4 | 62.4\nInterest income | 1.1 | 1.4\nInterest expense | (0.1) | (0.2)\nOther income, net | 4.2 | 0.8\nTotal other income, net | 5.2 | 2.0\nIncome before income tax | 65.5 | 64.4\nIncome tax expense | 9.9 | 8.6\nNet income | 55.6% | 55.8%\nReportable Segments\nRevenue by Reportable Segments\nYear Ended\nJan 25, 2026 | Jan 26, 2025 | $ Change | % Change\n($ in millions)\nCompute & Networking | $193,479 | $116,193 | $77,286 | 67%\nGraphics | 22,459 | 14,304 | 8,155 | 57%\nTotal | $215,938 | $130,497 | $85,441 | 65%\nOperating Income by Reportable Segments\nYear Ended\nJan 25, 2026 | Jan 26, 2025 | $ Change | % Change\n($ in millions)\nCompute & Networking | $130,141 | $82,875 | $47,266 | 57%\nGraphics | 9,156 | 5,085 | 4,071 | 80%\nTotal | $139,297 | $87,960 | $51,337 | 58%"
+     }
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "NVIDIA's total revenue in its most recent fiscal year was $215,938 million [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 2,
+      "text": "NVIDIA reported total revenue of $215,938 million for the fiscal year ended January 25, 2026 [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 3,
+      "text": "The filings reviewed provide a detailed breakdown of revenue by reportable segments, including Compute & Networking ($193,479 million) and Graphics ($22,459 million), as well as other financial metrics for the most recent fiscal year [E1].",
+      "citations": [
+       "E1"
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "claim_id": 1,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 1
+     },
+     {
+      "claim_id": 2,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 2
+     },
+     {
+      "claim_id": 3,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 2
+     }
+    ],
+    "supported_claims": 3,
+    "total_claims": 3,
+    "revise_count": 1,
+    "costs": {
+     "plan": {
+      "calls": 1,
+      "input_tokens": 541,
+      "output_tokens": 53,
+      "usd": 0.001506
+     },
+     "research": {
+      "calls": 2,
+      "input_tokens": 5250,
+      "output_tokens": 173,
+      "usd": 0.0023768000000000005
+     },
+     "write": {
+      "calls": 1,
+      "input_tokens": 389,
+      "output_tokens": 82,
+      "usd": 0.001434
+     },
+     "verify": {
+      "calls": 2,
+      "input_tokens": 4194,
+      "output_tokens": 307,
+      "usd": 0.0021688000000000002
+     },
+     "revise": {
+      "calls": 1,
+      "input_tokens": 393,
+      "output_tokens": 104,
+      "usd": 0.0016179999999999999
+     }
+    },
+    "total_cost_usd": 0.009104,
+    "stopped_reason": null
+   },
+   "t_ms": 8965
+  }
+ ]
+}

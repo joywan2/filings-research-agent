@@ -1,0 +1,236 @@
+{
+ "slug": "microsoft-intelligent-cloud-trend",
+ "kind": "recorded",
+ "question": "How did Microsoft's Intelligent Cloud revenue change between its last two fiscal years?",
+ "recorded_at": "2026-11-25T00:52:22+00:00",
+ "models": {
+  "small": "gpt-4.1-mini",
+  "large": "gpt-4.1",
+  "embedding": "text-embedding-3-small"
+ },
+ "events": [
+  {
+   "type": "run_started",
+   "question": "How did Microsoft's Intelligent Cloud revenue change between its last two fiscal years?",
+   "t_ms": 0
+  },
+  {
+   "type": "plan_created",
+   "sub_questions": [
+    {
+     "id": "Q1",
+     "question": "What was the change in Microsoft's Intelligent Cloud revenue between its last two fiscal years?",
+     "company": "MSFT",
+     "fiscal_year": 2026,
+     "section": "7",
+     "search_query": "Intelligent Cloud revenue year-over-year change"
+    }
+   ],
+   "t_ms": 947
+  },
+  {
+   "type": "cost_update",
+   "node": "plan",
+   "usd": 0.001532,
+   "input_tokens": 542,
+   "output_tokens": 56,
+   "t_ms": 947
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "query": "Intelligent Cloud revenue year-over-year change",
+   "filters": {
+    "company": "MSFT",
+    "year": 2026,
+    "section": "7"
+   },
+   "t_ms": 948
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "sufficient": true,
+   "items": [
+    {
+     "label": "MSFT FY2026 \u00b7 Item 7 Management's Discussion and Analysis",
+     "quote": "Intelligent Cloud\nRevenue | $137,791 | $106,265 | 30%"
+    }
+   ],
+   "t_ms": 2088
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0010424000000000002,
+   "input_tokens": 2434,
+   "output_tokens": 43,
+   "t_ms": 2088
+  },
+  {
+   "type": "draft_written",
+   "draft": "Microsoft's Intelligent Cloud revenue increased by 30% between its last two fiscal years, rising from $106,265 million to $137,791 million [E1].\n\n## Revenue Change\n\nMicrosoft's Intelligent Cloud revenue grew from $106,265 million in the prior fiscal year to $137,791 million in the most recent fiscal year [E1].\n\n## Growth Rate\n\nThis represents a 30% year-over-year increase in Intelligent Cloud revenue [E1].",
+   "t_ms": 3104
+  },
+  {
+   "type": "cost_update",
+   "node": "write",
+   "usd": 0.0013479999999999998,
+   "input_tokens": 302,
+   "output_tokens": 93,
+   "t_ms": 3104
+  },
+  {
+   "type": "cost_update",
+   "node": "verify",
+   "usd": 0.0008656000000000001,
+   "input_tokens": 1628,
+   "output_tokens": 134,
+   "t_ms": 4790
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 1,
+   "text": "Microsoft's Intelligent Cloud revenue increased by 30% between its last two fiscal years, rising from $106,265 million to $137,791 million [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 4790
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 2,
+   "text": "Microsoft's Intelligent Cloud revenue grew from $106,265 million in the prior fiscal year to $137,791 million in the most recent fiscal year [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 4790
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 3,
+   "text": "This represents a 30% year-over-year increase in Intelligent Cloud revenue [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 4790
+  },
+  {
+   "type": "report_done",
+   "report": {
+    "question": "How did Microsoft's Intelligent Cloud revenue change between its last two fiscal years?",
+    "report": "Microsoft's Intelligent Cloud revenue increased by 30% between its last two fiscal years, rising from $106,265 million to $137,791 million [E1].\n\n## Revenue Change\n\nMicrosoft's Intelligent Cloud revenue grew from $106,265 million in the prior fiscal year to $137,791 million in the most recent fiscal year [E1].\n\n## Growth Rate\n\nThis represents a 30% year-over-year increase in Intelligent Cloud revenue [E1].",
+    "sub_questions": [
+     {
+      "id": "Q1",
+      "question": "What was the change in Microsoft's Intelligent Cloud revenue between its last two fiscal years?",
+      "company": "MSFT",
+      "fiscal_year": 2026,
+      "section": "7",
+      "search_query": "Intelligent Cloud revenue year-over-year change"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "sub_question_id": "Q1",
+      "chunk_id": "MSFT-2026-7-009",
+      "label": "MSFT FY2026 \u00b7 Item 7 Management's Discussion and Analysis",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "ticker": "MSFT",
+      "fiscal_year": 2026,
+      "section": "7",
+      "quote": "Intelligent Cloud\nRevenue | $137,791 | $106,265 | 30%",
+      "passage": "\u2022Microsoft Cloud gross margin percentage decreased to 66% driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains in Azure and Microsoft 365 Commercial cloud.\nOperating expenses increased $4.9 billion or 7% driven by continued investments in research and development compute capacity, AI talent, and data to support product development that benefits the entire portfolio, impairment and other related expenses in our XBOX business, investments in commercial sales, and higher Copilot advertising expenses.\nOperating income increased $26.7 billion or 21% driven by growth in Productivity and Business Processes and Intelligent Cloud.\nRevenue and operating income both included a favorable foreign currency impact of 2%.\nPART II\nCurrent year net income and diluted EPS were positively impacted by net gains from investments in OpenAI, which resulted in an increase in net income and diluted EPS of $5.0 billion and $0.67, respectively. Prior year net income and diluted EPS were negatively impacted by net losses from investments in OpenAI, which resulted in a decrease in net income and diluted EPS of $3.6 billion and $0.49, respectively.\nSEGMENT RESULTS OF OPERATIONS\n(In millions, except percentages) | 2026 | 2025 | Percentage Change\nProductivity and Business Processes\nRevenue | $139,996 | $120,810 | 16%\nCost of revenue | 25,017 | 22,422 | 12%\nOperating expenses | 31,100 | 28,615 | 9%\nOperating income | $83,879 | $69,773 | 20%\nIntelligent Cloud\nRevenue | $137,791 | $106,265 | 30%\nCost of revenue | 57,876 | 40,171 | 44%\nOperating expenses | 22,943 | 21,505 | 7%\nOperating income | $56,972 | $44,589 | 28%\nMore Personal Computing\nRevenue | $54,052 | $54,649 | (1)%\nCost of revenue | 23,481 | 25,238 | (7)%"
+     }
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "Microsoft's Intelligent Cloud revenue increased by 30% between its last two fiscal years, rising from $106,265 million to $137,791 million [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 2,
+      "text": "Microsoft's Intelligent Cloud revenue grew from $106,265 million in the prior fiscal year to $137,791 million in the most recent fiscal year [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 3,
+      "text": "This represents a 30% year-over-year increase in Intelligent Cloud revenue [E1].",
+      "citations": [
+       "E1"
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "claim_id": 1,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 3
+     },
+     {
+      "claim_id": 2,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 2
+     },
+     {
+      "claim_id": 3,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 1
+     }
+    ],
+    "supported_claims": 3,
+    "total_claims": 3,
+    "revise_count": 0,
+    "costs": {
+     "plan": {
+      "calls": 1,
+      "input_tokens": 542,
+      "output_tokens": 56,
+      "usd": 0.001532
+     },
+     "research": {
+      "calls": 1,
+      "input_tokens": 2434,
+      "output_tokens": 43,
+      "usd": 0.0010424000000000002
+     },
+     "write": {
+      "calls": 1,
+      "input_tokens": 302,
+      "output_tokens": 93,
+      "usd": 0.0013479999999999998
+     },
+     "verify": {
+      "calls": 1,
+      "input_tokens": 1628,
+      "output_tokens": 134,
+      "usd": 0.0008656000000000001
+     }
+    },
+    "total_cost_usd": 0.004788,
+    "stopped_reason": null
+   },
+   "t_ms": 4791
+  }
+ ]
+}
