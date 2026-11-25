@@ -1,11 +1,14 @@
 """search_filings: the single retrieval entry point the agent uses.
 
-    query --+--> embed --> vector top-N ---+
-            |                              +--> RRF --> top-M --> rerank --> top-k
-            +--> full-text  keyword top-N -+
+    query --+--> embed --> vector top-N (numpy cosine) --+
+            |                                            +--> RRF --> top-k
+            +--> keyword top-N (SQLite FTS5 bm25) -------+
 
 Metadata filters (company / fiscal year / section) are applied *inside* both retrievers,
 not after fusion, so a filtered query still gets a full candidate list.
+
+A cross-encoder reranker after RRF is the obvious next step (see README, "Future work");
+it was left out to keep the stack small.
 """
 
 import re
@@ -15,8 +18,7 @@ from app.retrieval.embeddings import Embedder
 from app.retrieval.fusion import reciprocal_rank_fusion
 from app.retrieval.models import SearchResult
 from app.retrieval.parse import STANDARD_TITLES
-from app.retrieval.rerank import NoopReranker, Reranker
-from app.retrieval.store import ChunkStore, Filters
+from app.retrieval.store import Filters, SQLiteStore
 
 SECTION_ALIASES = {
     "risk": "1A",
@@ -53,17 +55,13 @@ def normalize_section(value: str | None) -> str | None:
 class FilingsSearch:
     def __init__(
         self,
-        store: ChunkStore,
+        store: SQLiteStore,
         embedder: Embedder,
-        reranker: Reranker | None = None,
         candidates: int = 30,
-        rerank_top: int = 20,
     ):
         self.store = store
         self.embedder = embedder
-        self.reranker = reranker or NoopReranker()
         self.candidates = candidates
-        self.rerank_top = rerank_top
 
     async def search_filings(
         self,
@@ -79,8 +77,10 @@ class FilingsSearch:
             section=normalize_section(section),
         )
         embedding = await self.embedder.embed_query(query)
-        vector_hits = await self.store.vector_search(embedding, filters, self.candidates)
-        keyword_hits = await self.store.keyword_search(query, filters, self.candidates)
-        fused = reciprocal_rank_fusion(vector_hits, keyword_hits)[: self.rerank_top]
-        reranked = await self.reranker.rerank(query, fused)
-        return reranked[:k]
+        vector_hits = self.store.vector_search(embedding, filters, self.candidates)
+        keyword_hits = self.store.keyword_search(query, filters, self.candidates)
+        return reciprocal_rank_fusion(vector_hits, keyword_hits)[:k]
+
+    def corpus(self) -> list[tuple[str, int]]:
+        """(ticker, fiscal_year) pairs present in the index — told to the planner."""
+        return [(ticker, year) for ticker, year, _ in self.store.stats()]

@@ -8,7 +8,7 @@ from app.retrieval.edgar import iter_raw_filings
 from app.retrieval.embeddings import Embedder
 from app.retrieval.models import Chunk
 from app.retrieval.parse import parse_10k
-from app.retrieval.store import ChunkStore
+from app.retrieval.store import SQLiteStore
 
 log = logging.getLogger(__name__)
 
@@ -30,11 +30,11 @@ def load_chunks(raw_dir: Path, max_chars: int = 1800) -> list[Chunk]:
     return chunks
 
 
-async def index_chunks(chunks: list[Chunk], store: ChunkStore, embedder: Embedder) -> int:
+async def index_chunks(chunks: list[Chunk], store: SQLiteStore, embedder: Embedder) -> int:
     for start in range(0, len(chunks), EMBED_BATCH):
         batch = chunks[start : start + EMBED_BATCH]
         # Embed header + text: the header carries company/year/section context.
         vectors = await embedder.embed_documents([f"{c.header()}\n{c.text}" for c in batch])
-        await store.upsert(batch, vectors)
+        store.add(batch, vectors)
         log.info("indexed %d/%d chunks", min(start + EMBED_BATCH, len(chunks)), len(chunks))
     return len(chunks)

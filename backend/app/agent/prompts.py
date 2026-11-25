@@ -5,26 +5,7 @@ good at (e.g. a sub-question's text and tags); ids, normalisation and limits are
 in code afterwards.
 """
 
-from typing import Literal
-
 from pydantic import BaseModel, Field
-
-# ---------------------------------------------------------------- clarify (small model)
-
-CLARIFY_SYSTEM = """You triage questions for a research assistant that answers ONLY from \
-SEC 10-K annual reports of these companies: {companies}.
-Decide if the question is answerable as asked. Ask ONE short clarifying question only when \
-the question is truly ambiguous: no identifiable company (and not a general comparison \
-across the covered companies), or it is unclear what is being asked. A missing year is \
-NOT a reason to ask: assume the most recent filings. Never ask about things you can assume."""
-
-
-class ClarifyDecision(BaseModel):
-    needs_clarification: bool
-    question_to_user: str | None = Field(
-        default=None, description="One short question for the user, only if needed."
-    )
-
 
 # ---------------------------------------------------------------- plan (large model)
 
@@ -38,8 +19,7 @@ Tag each sub-question:
 - fiscal_year: e.g. 2024, or null for "most recent"
 - section: 10-K item code: "1" Business, "1A" Risk Factors, "7" MD&A (revenue, margins, \
 segment results), "7A" market risk, "8" financial statements; null if unsure
-- source: "filings" normally; "web" only for facts a 10-K cannot contain (e.g. stock \
-price today, news after the filing date)."""
+- search_query: a keyword-rich query using the words a 10-K would use."""
 
 
 class PlannedSubQuestion(BaseModel):
@@ -47,7 +27,7 @@ class PlannedSubQuestion(BaseModel):
     company: str | None
     fiscal_year: int | None
     section: str | None
-    source: Literal["filings", "web"]
+    search_query: str
 
 
 class PlanOutput(BaseModel):

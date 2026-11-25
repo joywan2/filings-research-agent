@@ -1,4 +1,6 @@
-"""The companies covered by the index, and name -> ticker normalisation.
+"""Companies the agent knows by name, and name -> ticker normalisation.
+
+Which of them are actually indexed is set by CORPUS_TICKERS (default: 5 companies).
 
 CIKs are not hard-coded: the download script resolves them from SEC's official
 company_tickers.json so a typo here can never point at the wrong filer.

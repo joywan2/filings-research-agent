@@ -15,7 +15,6 @@ Tier = Literal["small", "large"]
 
 # Which model size each node uses. Cheap model wherever the task is narrow.
 NODE_TIERS: dict[str, Tier] = {
-    "clarify": "small",
     "plan": "large",
     "research": "small",
     "write": "large",

@@ -6,11 +6,11 @@ Everything else is last-write-wins and owned by exactly one node.
 """
 
 import operator
-from typing import Annotated, Literal, TypedDict
+from typing import Annotated, TypedDict
 
 from pydantic import BaseModel, Field
 
-SourceType = Literal["filings", "web"]
+from app.retrieval.models import Chunk
 
 
 class SubQuestion(BaseModel):
@@ -19,32 +19,18 @@ class SubQuestion(BaseModel):
     company: str | None = None  # ticker after normalisation, e.g. "NVDA"
     fiscal_year: int | None = None
     section: str | None = None  # 10-K item code, e.g. "1A"
-    source: SourceType = "filings"
-
-
-class Passage(BaseModel):
-    """A retrieved passage (filing chunk or web page) shown to the extractor."""
-
-    source_id: str  # chunk id or URL
-    source_type: SourceType
-    label: str  # "ACME FY2024 · Item 7 Management's Discussion..." or the page title
-    text: str
-    url: str = ""
-    ticker: str | None = None
-    fiscal_year: int | None = None
-    section: str | None = None
+    search_query: str = ""
 
 
 class Evidence(BaseModel):
     id: str  # "E12" once numbered by merge_evidence; a temporary id before that
     sub_question_id: str
-    source_type: SourceType
-    source_id: str
-    label: str
+    chunk_id: str
+    label: str  # "ACME FY2024 · Item 7 Management's Discussion..."
     url: str = ""
-    ticker: str | None = None
-    fiscal_year: int | None = None
-    section: str | None = None
+    ticker: str
+    fiscal_year: int
+    section: str
     quote: str  # verbatim span chosen by the extractor (checked to be a real substring)
     passage: str  # the whole passage, what the UI shows when a citation is clicked
 
@@ -90,16 +76,12 @@ def total_cost(costs: dict[str, NodeCost] | None) -> float:
 class ResearchState(TypedDict, total=False):
     # input
     question: str
-    allow_clarify: bool
-    # clarify
-    clarification_question: str | None
-    clarification: str | None  # the user's answer, supplied when the run is resumed
     # plan
     sub_questions: list[SubQuestion]
-    # research (written by parallel branches -> reducers)
+    # research: written by parallel branches, so these fields need reducers
     raw_evidence: Annotated[list[Evidence], operator.add]
     research_log: Annotated[list[dict], operator.add]
-    # merge_evidence
+    # merge_evidence: deduplicated and numbered E1..En
     evidence: list[Evidence]
     # write / verify / revise
     draft: str
@@ -108,20 +90,18 @@ class ResearchState(TypedDict, total=False):
     revise_count: int
     # bookkeeping
     costs: Annotated[dict[str, NodeCost], merge_costs]
-    final: dict
+    stopped_reason: str | None  # e.g. "cost limit reached"
 
 
 class BranchState(TypedDict, total=False):
-    """State of one research branch (one sub-question)."""
+    """State of one research branch (one sub-question). Private to the subgraph except
+    for the three output fields, which flow back into ResearchState via its reducers."""
 
     sub_question: SubQuestion
-    web_enabled: bool
     query: str
     round: int
-    source: SourceType
-    passages: list[Passage]
+    passages: list[Chunk]
     sufficient: bool
-    found: int  # evidence items found so far in this branch
     # outputs merged into the parent graph
     raw_evidence: Annotated[list[Evidence], operator.add]
     research_log: Annotated[list[dict], operator.add]
