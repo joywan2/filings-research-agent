@@ -1,5 +1,6 @@
 """Graph behaviour with a scripted LLM and a fake retriever: routing, loops and limits."""
 
+import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 
 from app.agent.graph import build_graph
@@ -12,7 +13,7 @@ from app.agent.prompts import (
     PlanOutput,
     VerifyOutput,
 )
-from app.agent.state import Evidence
+from app.agent.state import Evidence, make_serde
 from app.config import Settings
 from app.llm.fake import ScriptedLLM
 from app.retrieval.models import Chunk, SearchResult
@@ -82,7 +83,9 @@ def all_supported(_system, user):
 
 
 async def run(llm, retriever, **settings):
-    graph = build_graph(Deps(llm, retriever, Settings(**settings)), checkpointer=InMemorySaver())
+    graph = build_graph(
+        Deps(llm, retriever, Settings(**settings)), checkpointer=InMemorySaver(serde=make_serde())
+    )
     config = {"configurable": {"thread_id": "t1"}}
     events = []
     async for _ns, ev in graph.astream(
@@ -263,3 +266,36 @@ def test_merge_evidence_dedupes_and_numbers():
     }
     out = merge_evidence(state)["evidence"]
     assert [(e.id, e.sub_question_id) for e in out] == [("E1", "Q1"), ("E2", "Q2")]
+
+
+async def test_failed_run_resumes_from_checkpoint_without_redoing_research():
+    attempts = {"write": 0}
+
+    def flaky_write(_system, _user):
+        attempts["write"] += 1
+        if attempts["write"] == 1:
+            raise TimeoutError("model timed out")
+        return "Acme revenue was $1,250.4 million [E1]."
+
+    llm = ScriptedLLM(
+        {
+            "plan": plan_for("ACME"),
+            "research": quote("Total revenue for fiscal 2024 was $1,250.4 million"),
+            "write": flaky_write,
+            "verify": all_supported,
+        }
+    )
+    graph = build_graph(
+        Deps(llm, FakeRetriever([REVENUE]), Settings()),
+        checkpointer=InMemorySaver(serde=make_serde()),
+    )
+    config = {"configurable": {"thread_id": "resume-me"}}
+    with pytest.raises(TimeoutError):
+        await graph.ainvoke({"question": "Q?"}, config)
+    assert (await graph.aget_state(config)).next == ("write",)  # stopped before write
+
+    await graph.ainvoke(None, config)  # None = continue from the last checkpoint
+    state = (await graph.aget_state(config)).values
+    assert all(c.supported for c in state["checks"])
+    calls = [n for n, _ in llm.calls]
+    assert calls.count("plan") == 1 and calls.count("research") == 1  # not redone

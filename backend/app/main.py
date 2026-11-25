@@ -21,6 +21,7 @@ from sse_starlette import EventSourceResponse
 
 from app.agent.graph import build_graph
 from app.agent.nodes import Deps, build_report
+from app.agent.state import make_serde
 from app.api.runs import RunManager
 from app.api.security import RateLimiter, check_access_code, client_ip
 from app.config import Settings, get_settings
@@ -54,7 +55,7 @@ def create_app(settings: Settings | None = None, deps: Deps | None = None) -> Fa
         if path != ":memory:":
             settings.checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
         async with aiosqlite.connect(path) as conn:
-            checkpointer = AsyncSqliteSaver(conn)
+            checkpointer = AsyncSqliteSaver(conn, serde=make_serde())
             await checkpointer.setup()
             app.state.deps = app_deps
             app.state.runs = RunManager(build_graph(app_deps, checkpointer))
@@ -98,7 +99,9 @@ def create_app(settings: Settings | None = None, deps: Deps | None = None) -> Fa
 
         async def gen():
             async for event in run.stream():
-                yield {"event": event["type"], "data": json.dumps(event, default=str)}
+                # Unnamed SSE events ("message"); the type travels inside the JSON so the
+                # browser needs a single EventSource.onmessage handler.
+                yield {"data": json.dumps(event, default=str)}
 
         return EventSourceResponse(gen(), ping=15)
 

@@ -112,3 +112,14 @@ class BranchOutput(TypedDict, total=False):
     raw_evidence: Annotated[list[Evidence], operator.add]
     research_log: Annotated[list[dict], operator.add]
     costs: Annotated[dict[str, NodeCost], merge_costs]
+
+
+# Our own classes stored in checkpoints. LangGraph's serializer is moving to "only
+# deserialize types you allow-list", so the checkpointer is built with this list.
+CHECKPOINT_TYPES = (SubQuestion, Evidence, Claim, ClaimCheck, NodeCost, Chunk)
+
+
+def make_serde():
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+    return JsonPlusSerializer(allowed_msgpack_modules=CHECKPOINT_TYPES)

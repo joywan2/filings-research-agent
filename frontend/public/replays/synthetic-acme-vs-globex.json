@@ -1,0 +1,295 @@
+{
+ "slug": "synthetic-acme-vs-globex",
+ "kind": "synthetic",
+ "question": "Compare Acme and Globex revenue growth in 2024",
+ "recorded_at": "2026-11-25T00:24:54+00:00",
+ "models": {
+  "note": "offline fake LLM, fictional fixture filings"
+ },
+ "events": [
+  {
+   "type": "run_started",
+   "question": "Compare Acme and Globex revenue growth in 2024",
+   "t_ms": 0
+  },
+  {
+   "type": "plan_created",
+   "sub_questions": [
+    {
+     "id": "Q1",
+     "question": "Compare Acme and Globex revenue growth in 2024 (ACME)",
+     "company": "ACME",
+     "fiscal_year": 2024,
+     "section": "7",
+     "search_query": "Compare Acme and Globex revenue growth in 2024"
+    },
+    {
+     "id": "Q2",
+     "question": "Compare Acme and Globex revenue growth in 2024 (GLBX)",
+     "company": "GLBX",
+     "fiscal_year": 2024,
+     "section": "7",
+     "search_query": "Compare Acme and Globex revenue growth in 2024"
+    }
+   ],
+   "t_ms": 13
+  },
+  {
+   "type": "cost_update",
+   "node": "plan",
+   "usd": 0.0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "t_ms": 13
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "query": "Compare Acme and Globex revenue growth in 2024",
+   "filters": {
+    "company": "ACME",
+    "year": 2024,
+    "section": "7"
+   },
+   "t_ms": 15
+  },
+  {
+   "type": "subquestion_started",
+   "sub_question_id": "Q2",
+   "round": 1,
+   "query": "Compare Acme and Globex revenue growth in 2024",
+   "filters": {
+    "company": "GLBX",
+    "year": 2024,
+    "section": "7"
+   },
+   "t_ms": 15
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q1",
+   "round": 1,
+   "sufficient": true,
+   "items": [
+    {
+     "label": "ACME FY2024 \u00b7 Item 7 Management's Discussion and Analysis of Financial Condition and Results of Operations",
+     "quote": "Total revenue for fiscal 2024 was $1,250.4 million, an increase of 20% compared with $1,042.0 million in fiscal 2023. The increase was driven primarily by higher unit shipments of our R-7 robot and growth in Fleet Software subscriptions."
+    }
+   ],
+   "t_ms": 15
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "t_ms": 15
+  },
+  {
+   "type": "evidence_found",
+   "sub_question_id": "Q2",
+   "round": 1,
+   "sufficient": true,
+   "items": [
+    {
+     "label": "GLBX FY2024 \u00b7 Item 7 Management's Discussion and Analysis of Financial Condition and Results of Operations",
+     "quote": "Revenue for fiscal 2024 was $2,310.5 million, an increase of 6% from $2,179.7 million in fiscal 2023, as higher sensor volumes were partly offset by lower average selling prices."
+    }
+   ],
+   "t_ms": 15
+  },
+  {
+   "type": "cost_update",
+   "node": "research",
+   "usd": 0.0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "t_ms": 15
+  },
+  {
+   "type": "draft_written",
+   "draft": "## Findings (offline demo: quotes stitched together, not a real model)\n\n- Total revenue for fiscal 2024 was $1,250.4 million, an increase of 20% compared with $1,042.0 million in fiscal 2023 [E1]. The increase was driven primarily by higher unit shipments of our R-7 robot and growth in Fleet Software subscriptions [E1].\n- Revenue for fiscal 2024 was $2,310.5 million, an increase of 6% from $2,179.7 million in fiscal 2023, as higher sensor volumes were partly offset by lower average selling prices [E2].",
+   "t_ms": 16
+  },
+  {
+   "type": "cost_update",
+   "node": "write",
+   "usd": 0.0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "t_ms": 16
+  },
+  {
+   "type": "cost_update",
+   "node": "verify",
+   "usd": 0.0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "t_ms": 17
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 1,
+   "text": "Total revenue for fiscal 2024 was $1,250.4 million, an increase of 20% compared with $1,042.0 million in fiscal 2023 [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 17
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 2,
+   "text": "The increase was driven primarily by higher unit shipments of our R-7 robot and growth in Fleet Software subscriptions [E1].",
+   "citations": [
+    "E1"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 17
+  },
+  {
+   "type": "claim_checked",
+   "claim_id": 3,
+   "text": "Revenue for fiscal 2024 was $2,310.5 million, an increase of 6% from $2,179.7 million in fiscal 2023, as higher sensor volumes were partly offset by lower average selling prices [E2].",
+   "citations": [
+    "E2"
+   ],
+   "supported": true,
+   "reasons": [],
+   "revision": 0,
+   "t_ms": 17
+  },
+  {
+   "type": "report_done",
+   "report": {
+    "question": "Compare Acme and Globex revenue growth in 2024",
+    "report": "## Findings (offline demo: quotes stitched together, not a real model)\n\n- Total revenue for fiscal 2024 was $1,250.4 million, an increase of 20% compared with $1,042.0 million in fiscal 2023 [E1]. The increase was driven primarily by higher unit shipments of our R-7 robot and growth in Fleet Software subscriptions [E1].\n- Revenue for fiscal 2024 was $2,310.5 million, an increase of 6% from $2,179.7 million in fiscal 2023, as higher sensor volumes were partly offset by lower average selling prices [E2].",
+    "sub_questions": [
+     {
+      "id": "Q1",
+      "question": "Compare Acme and Globex revenue growth in 2024 (ACME)",
+      "company": "ACME",
+      "fiscal_year": 2024,
+      "section": "7",
+      "search_query": "Compare Acme and Globex revenue growth in 2024"
+     },
+     {
+      "id": "Q2",
+      "question": "Compare Acme and Globex revenue growth in 2024 (GLBX)",
+      "company": "GLBX",
+      "fiscal_year": 2024,
+      "section": "7",
+      "search_query": "Compare Acme and Globex revenue growth in 2024"
+     }
+    ],
+    "evidence": [
+     {
+      "id": "E1",
+      "sub_question_id": "Q1",
+      "chunk_id": "ACME-2024-7-000",
+      "label": "ACME FY2024 \u00b7 Item 7 Management's Discussion and Analysis of Financial Condition and Results of Operations",
+      "url": "",
+      "ticker": "ACME",
+      "fiscal_year": 2024,
+      "section": "7",
+      "quote": "Total revenue for fiscal 2024 was $1,250.4 million, an increase of 20% compared with $1,042.0 million in fiscal 2023. The increase was driven primarily by higher unit shipments of our R-7 robot and growth in Fleet Software subscriptions.",
+      "passage": "Total revenue for fiscal 2024 was $1,250.4 million, an increase of 20% compared with $1,042.0 million in fiscal 2023. The increase was driven primarily by higher unit shipments of our R-7 robot and growth in Fleet Software subscriptions.\nFleet Software revenue grew 35% to $310.2 million, and represented 25% of total revenue.\nGross margin was 41.3% in fiscal 2024 compared with 38.9% in fiscal 2023, reflecting the higher mix of software revenue.\nResearch and development expenses were $205.7 million, or 16% of revenue.\n(in millions) | Fiscal 2024 | Fiscal 2023 | Change\nRobotics Hardware | $940.2 | $812.2 | 16%\nFleet Software | $310.2 | $229.8 | 35%\nTotal revenue | $1,250.4 | $1,042.0 | 20%\nNet income was $98.6 million in fiscal 2024 compared with $61.3 million in fiscal 2023.\nLiquidity. As of December 31, 2024, we had $412.0 million of cash and cash equivalents."
+     },
+     {
+      "id": "E2",
+      "sub_question_id": "Q2",
+      "chunk_id": "GLBX-2024-7-000",
+      "label": "GLBX FY2024 \u00b7 Item 7 Management's Discussion and Analysis of Financial Condition and Results of Operations",
+      "url": "",
+      "ticker": "GLBX",
+      "fiscal_year": 2024,
+      "section": "7",
+      "quote": "Revenue for fiscal 2024 was $2,310.5 million, an increase of 6% from $2,179.7 million in fiscal 2023, as higher sensor volumes were partly offset by lower average selling prices.",
+      "passage": "Revenue for fiscal 2024 was $2,310.5 million, an increase of 6% from $2,179.7 million in fiscal 2023, as higher sensor volumes were partly offset by lower average selling prices.\nGross margin decreased to 47.2% from 48.0% in the prior year.\nOperating income was $388.1 million in fiscal 2024.\n(in millions) | 2024 | 2023\nSensors | $1,602.4 | $1,498.9\nEdge modules | $708.1 | $680.8\nTotal revenue | $2,310.5 | $2,179.7"
+     }
+    ],
+    "claims": [
+     {
+      "id": 1,
+      "text": "Total revenue for fiscal 2024 was $1,250.4 million, an increase of 20% compared with $1,042.0 million in fiscal 2023 [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 2,
+      "text": "The increase was driven primarily by higher unit shipments of our R-7 robot and growth in Fleet Software subscriptions [E1].",
+      "citations": [
+       "E1"
+      ]
+     },
+     {
+      "id": 3,
+      "text": "Revenue for fiscal 2024 was $2,310.5 million, an increase of 6% from $2,179.7 million in fiscal 2023, as higher sensor volumes were partly offset by lower average selling prices [E2].",
+      "citations": [
+       "E2"
+      ]
+     }
+    ],
+    "checks": [
+     {
+      "claim_id": 1,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 3
+     },
+     {
+      "claim_id": 2,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 0
+     },
+     {
+      "claim_id": 3,
+      "supported": true,
+      "reasons": [],
+      "numbers_checked": 3
+     }
+    ],
+    "supported_claims": 3,
+    "total_claims": 3,
+    "revise_count": 0,
+    "costs": {
+     "plan": {
+      "calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+     },
+     "research": {
+      "calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+     },
+     "write": {
+      "calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+     },
+     "verify": {
+      "calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0
+     }
+    },
+    "total_cost_usd": 0.0,
+    "stopped_reason": null
+   },
+   "t_ms": 17
+  }
+ ]
+}
